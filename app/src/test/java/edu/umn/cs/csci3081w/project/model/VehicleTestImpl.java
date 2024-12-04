@@ -2,11 +2,16 @@ package edu.umn.cs.csci3081w.project.model;
 
 import java.io.PrintStream;
 
+
+
 public class VehicleTestImpl extends Vehicle {
 
+  private TestOutputHandler testOutputHandler;
+
   public VehicleTestImpl(int id, Line line, int capacity, double speed, PassengerLoader loader,
-                         PassengerUnloader unloader) {
+                         PassengerUnloader unloader, TestOutputHandler testOutputHandler) {
     super(id, line, capacity, speed, loader, unloader);
+    this.testOutputHandler = testOutputHandler;
   }
 
   /**

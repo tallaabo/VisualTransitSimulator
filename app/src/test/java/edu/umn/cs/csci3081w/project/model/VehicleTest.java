@@ -9,11 +9,16 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+
 public class VehicleTest {
 
+  private Vehicle OutputVehicle;
   private Vehicle testVehicle;
   private Route testRouteIn;
   private Route testRouteOut;
+  private TestOutputHandler testOutputHandler;
+  private TestOutputStub testOutputStub;
+
 
 
   /**
@@ -25,7 +30,8 @@ public class VehicleTest {
     PassengerFactory.DETERMINISTIC_NAMES_COUNT = 0;
     PassengerFactory.DETERMINISTIC_DESTINATION_COUNT = 0;
     RandomPassengerGenerator.DETERMINISTIC = true;
-    Vehicle.TESTING = true;
+    //Vehicle.TESTING = true;
+    testOutputStub = new TestOutputStub();
     List<Stop> stopsIn = new ArrayList<Stop>();
     Stop stop1 = new Stop(0, "test stop 1", new Position(-93.243774, 44.972392));
     Stop stop2 = new Stop(1, "test stop 2", new Position(-93.235071, 44.973580));
@@ -56,7 +62,7 @@ public class VehicleTest {
 
     testVehicle = new VehicleTestImpl(1, new Line(10000, "testLine",
         "VEHICLE_LINE", testRouteOut, testRouteIn,
-        new Issue()), 3, 1.0, new PassengerLoader(), new PassengerUnloader());
+        new Issue()), 3, 1.0, new PassengerLoader(), new PassengerUnloader(), testOutputHandler);
   }
 
   /**
@@ -162,9 +168,12 @@ public class VehicleTest {
    */
   @Test
   public void testProvideInfo() {
+    TestOutputStub testOutputStub = new TestOutputStub();
+    //OutputVehicle = new Vehicle(testOutputHandler);
+
     testVehicle.update();
     testVehicle.provideInfo();
-    JsonObject testOutput = testVehicle.getTestOutput();
+    JsonObject testOutput = testOutputStub.getCapturedOutput();
     String command = testOutput.get("command").getAsString();
     String expectedCommand = "observedVehicle";
     assertEquals(expectedCommand, command);
