@@ -6,16 +6,48 @@ public class LargeBusDecorator extends VehicleDecorator {
     private int red = 239;
     private int green = 130;
     private int blue = 238;
-    private int alpha = 255; //default no transparency
+    private int alpha = 255; // Default no transparency
 
     public LargeBusDecorator(Vehicle vehicle) {
         super(vehicle);
     }
+
     public void setTransparent() {
         this.alpha = 155;
     }
+
     public void resetTransparent() {
         this.alpha = 255;
+    }
+
+    @Override
+    public void move() {
+        decoratedVehicle.move();
+    }
+
+    @Override
+    public void update() {
+        decoratedVehicle.update();
+    }
+
+    @Override
+    public boolean isTripComplete() {
+        return decoratedVehicle.isTripComplete();
+    }
+
+    @Override
+    public Stop getNextStop() {
+        return decoratedVehicle.getNextStop();
+    }
+
+    @Override
+    public boolean provideInfo() {
+        return decoratedVehicle.provideInfo();
+    }
+
+    @Override
+    public void setPosition(Position position) {
+        decoratedVehicle.setPosition(position);
     }
 
     @Override
@@ -26,5 +58,22 @@ public class LargeBusDecorator extends VehicleDecorator {
     @Override
     public void report(PrintStream out) {
         decoratedVehicle.report(out);
+        out.println("Color: RGB(" + red + ", " + green + ", " + blue + "), Alpha: " + alpha);
+    }
+
+    public int getRed() {
+        return red;
+    }
+
+    public int getGreen() {
+        return green;
+    }
+
+    public int getBlue() {
+        return blue;
+    }
+
+    public int getAlpha() {
+        return alpha;
     }
 }

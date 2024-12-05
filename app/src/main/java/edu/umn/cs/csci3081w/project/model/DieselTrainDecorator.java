@@ -25,7 +25,54 @@ public class DieselTrainDecorator extends VehicleDecorator {
     }
 
     @Override
+    public void move() {
+        decoratedVehicle.move();
+    }
+
+    @Override
+    public void update() {
+        decoratedVehicle.update();
+    }
+
+    @Override
+    public boolean isTripComplete() {
+        return decoratedVehicle.isTripComplete();
+    }
+
+    @Override
+    public Stop getNextStop() {
+        return decoratedVehicle.getNextStop();
+    }
+
+    @Override
+    public boolean provideInfo() {
+        return decoratedVehicle.provideInfo();
+    }
+
+    @Override
+    public void setPosition(Position position) {
+        decoratedVehicle.setPosition(position);
+    }
+
+    @Override
     public void report(PrintStream out) {
         decoratedVehicle.report(out);
+        out.println("Color: RGB(" + red + ", " + green + ", " + blue + "), Alpha: " + alpha);
+    }
+
+    public int getRed() {
+        return red;
+    }
+
+    public int getGreen() {
+        return green;
+    }
+
+    public int getBlue() {
+        return blue;
+    }
+
+    public int getAlpha() {
+        return alpha;
     }
 }
