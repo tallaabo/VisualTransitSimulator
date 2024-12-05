@@ -1,6 +1,7 @@
 package edu.umn.cs.csci3081w.project.model;
 
 import java.io.PrintStream;
+import java.util.List;
 
 public class SmallBusDecorator extends VehicleDecorator {
     private int red = 122;
@@ -11,16 +12,14 @@ public class SmallBusDecorator extends VehicleDecorator {
     public SmallBusDecorator(Vehicle vehicle) {
         super(vehicle);
     }
+    @Override
     public void setTransparent() {
         this.alpha = 155;
     }
-    public void resetTransparent() {
-        this.alpha = 255;
-    }
 
     @Override
-    public int getCurrentCO2Emission() {
-        return decoratedVehicle.getCurrentCO2Emission();
+    public void resetTransparent() {
+        this.alpha = 255;
     }
 
     @Override
@@ -30,6 +29,12 @@ public class SmallBusDecorator extends VehicleDecorator {
 
     @Override
     public void update() {
+        // Handle transparency based on line issue
+        if (decoratedVehicle.getLine().isIssueExist()) {
+            setTransparent();
+        } else {
+            resetTransparent();
+        }
         decoratedVehicle.update();
     }
 
@@ -54,9 +59,38 @@ public class SmallBusDecorator extends VehicleDecorator {
     }
 
     @Override
+    public int getCurrentCO2Emission() {
+        return decoratedVehicle.getCurrentCO2Emission();
+    }
+
+    @Override
     public void report(PrintStream out) {
         decoratedVehicle.report(out);
-        out.println("Color: RGB(" + red + ", " + green + ", " + blue + "), Alpha: " + alpha);
+    }
+
+    @Override
+    public String getName() {
+        return decoratedVehicle.getName();
+    }
+
+    @Override
+    public int loadPassenger(Passenger newPassenger) {
+        return decoratedVehicle.loadPassenger(newPassenger);
+    }
+
+    @Override
+    public List<Passenger> getPassengers() {
+        return decoratedVehicle.getPassengers();
+    }
+
+    @Override
+    public double getDistanceRemaining() {
+        return decoratedVehicle.getDistanceRemaining();
+    }
+
+    @Override
+    public Line getLine() {
+        return decoratedVehicle.getLine();
     }
 
     public int getRed() {

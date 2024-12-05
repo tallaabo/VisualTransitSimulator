@@ -1,21 +1,23 @@
 package edu.umn.cs.csci3081w.project.model;
 
 import java.io.PrintStream;
+import java.util.List;
 
 public class LargeBusDecorator extends VehicleDecorator {
     private int red = 239;
     private int green = 130;
     private int blue = 238;
-    private int alpha = 255; // Default no transparency
 
     public LargeBusDecorator(Vehicle vehicle) {
         super(vehicle);
     }
 
+    @Override
     public void setTransparent() {
         this.alpha = 155;
     }
 
+    @Override
     public void resetTransparent() {
         this.alpha = 255;
     }
@@ -27,6 +29,12 @@ public class LargeBusDecorator extends VehicleDecorator {
 
     @Override
     public void update() {
+        // Handle transparency based on line issue
+        if (decoratedVehicle.getLine().isIssueExist()) {
+            setTransparent();
+        } else {
+            resetTransparent();
+        }
         decoratedVehicle.update();
     }
 
@@ -58,7 +66,31 @@ public class LargeBusDecorator extends VehicleDecorator {
     @Override
     public void report(PrintStream out) {
         decoratedVehicle.report(out);
-        out.println("Color: RGB(" + red + ", " + green + ", " + blue + "), Alpha: " + alpha);
+    }
+
+    @Override
+    public String getName() {
+        return decoratedVehicle.getName();
+    }
+
+    @Override
+    public int loadPassenger(Passenger newPassenger) {
+        return decoratedVehicle.loadPassenger(newPassenger);
+    }
+
+    @Override
+    public List<Passenger> getPassengers() {
+        return decoratedVehicle.getPassengers();
+    }
+
+    @Override
+    public double getDistanceRemaining() {
+        return decoratedVehicle.getDistanceRemaining();
+    }
+
+    @Override
+    public Line getLine() {
+        return decoratedVehicle.getLine();
     }
 
     public int getRed() {
