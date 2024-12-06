@@ -117,7 +117,8 @@ public class VisualTransitSimulator {
           Vehicle generatedVehicle = null;
           if (line.getType().equals(Line.BUS_LINE) && !line.isIssueExist()) {
             generatedVehicle = busFactory.generateVehicle(line.shallowCopy());
-          } else if (line.getType().equals(Line.TRAIN_LINE) && !line.isIssueExist()) {
+          } 
+          else if (line.getType().equals(Line.TRAIN_LINE) && !line.isIssueExist()) {
             generatedVehicle = trainFactory.generateVehicle(line.shallowCopy());
           }
           if (line.getType().equals(Line.TRAIN_LINE) || line.getType().equals(Line.BUS_LINE)) {
@@ -137,34 +138,11 @@ public class VisualTransitSimulator {
       for (int i = activeVehicles.size() - 1; i >= 0; i--) {
         Vehicle currVehicle = activeVehicles.get(i);
 
-        //handling transparency
+        // Handling transparency for vehicles on lines with issues
         if (currVehicle.getLine().isIssueExist() && currVehicle instanceof VehicleDecorator) {
-          if (currVehicle instanceof SmallBusDecorator) {
-            ((SmallBusDecorator) currVehicle).setTransparent();
-          }
-          else if (currVehicle instanceof LargeBusDecorator) {
-            ((LargeBusDecorator) currVehicle).setTransparent();
-          }
-          else if (currVehicle instanceof ElectricTrainDecorator) {
-            ((ElectricTrainDecorator) currVehicle).setTransparent();
-          }
-          else if (currVehicle instanceof DieselTrainDecorator) {
-            ((DieselTrainDecorator) currVehicle).setTransparent();
-          }
-        }
-        else if (currVehicle instanceof VehicleDecorator) {
-          if (currVehicle instanceof SmallBusDecorator) {
-            ((SmallBusDecorator) currVehicle).resetTransparent();
-          }
-          else if (currVehicle instanceof LargeBusDecorator) {
-            ((LargeBusDecorator) currVehicle).resetTransparent();
-          }
-          else if (currVehicle instanceof ElectricTrainDecorator) {
-            ((ElectricTrainDecorator) currVehicle).resetTransparent();
-          }
-          else if (currVehicle instanceof DieselTrainDecorator) {
-            ((DieselTrainDecorator) currVehicle).resetTransparent();
-          }
+          ((VehicleDecorator) currVehicle).setTransparent();
+        } else if (currVehicle instanceof VehicleDecorator) {
+          ((VehicleDecorator) currVehicle).resetTransparent();
         }
 
         currVehicle.update();

@@ -35,7 +35,10 @@ public class SmallBusDecorator extends VehicleDecorator {
 
     @Override
     public void setName(String name) {
-        decoratedVehicle.setName(name);
+      if (decoratedVehicle == null) {
+        throw new IllegalStateException("decoratedVehicle is null in setName()");
+      }
+      decoratedVehicle.setName(name);
     }
 
 

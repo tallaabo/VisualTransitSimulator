@@ -62,7 +62,10 @@ public class GetVehiclesCommand extends SimulatorCommand {
 
       // Dynamic color from decorator
       JsonObject colorJsonObject = new JsonObject();
-      if (currVehicle instanceof VehicleDecorator) {
+      if (currVehicle == null) {
+        System.out.println("currVehicle is null");
+      }
+      if (currVehicle != null && currVehicle instanceof VehicleDecorator) {
         VehicleDecorator decoratedVehicle = (VehicleDecorator) currVehicle;
         colorJsonObject.addProperty("r", decoratedVehicle.getColor().getRed());
         colorJsonObject.addProperty("g", decoratedVehicle.getColor().getGreen());

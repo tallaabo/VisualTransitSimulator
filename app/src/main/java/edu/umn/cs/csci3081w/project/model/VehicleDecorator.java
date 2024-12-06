@@ -13,11 +13,10 @@ public abstract class VehicleDecorator extends Vehicle {
     public VehicleDecorator(Vehicle vehicle, int red, int green, int blue) {
         super(vehicle.getId(), vehicle.getLine(), vehicle.getCapacity(), vehicle.getSpeed(),
               vehicle.getPassengerLoader(), vehicle.getPassengerUnloader());
-        if (vehicle == null) {
-            System.out.println("Decorated veh is null");
-            throw new IllegalArgumentException("Decorated vehicle is null");
-        }
         this.decoratedVehicle = vehicle;
+        if (decoratedVehicle == null) {
+            throw new IllegalArgumentException("VehicleDecorator cannot be null");
+          }
         this.color = new Color(red, green, blue, 255); // Default alpha is fully opaque
     }
     
@@ -110,7 +109,10 @@ public abstract class VehicleDecorator extends Vehicle {
 
     @Override
     public void setName(String name) {
-        decoratedVehicle.setName(name);
+      if (decoratedVehicle == null) {
+        throw new IllegalStateException("decoratedVehicle is null in setName()");
+      }
+      decoratedVehicle.setName(name);
     }
 
     @Override

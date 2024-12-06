@@ -87,9 +87,11 @@ public class LargeBusDecorator extends VehicleDecorator {
 
     @Override
     public void setName(String name) {
-        decoratedVehicle.setName(name);
+      if (decoratedVehicle == null) {
+        throw new IllegalStateException("decoratedVehicle is null in setName()");
+      }
+      decoratedVehicle.setName(name);
     }
-
 
     private String getColorDescription() {
         return String.format("RGB(%d, %d, %d), Alpha: %d",
