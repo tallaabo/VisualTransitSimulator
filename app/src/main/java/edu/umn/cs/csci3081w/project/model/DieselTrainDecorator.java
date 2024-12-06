@@ -1,26 +1,22 @@
 package edu.umn.cs.csci3081w.project.model;
 
+import java.awt.Color;
 import java.io.PrintStream;
 import java.util.List;
 
 public class DieselTrainDecorator extends VehicleDecorator {
-    private int red = 255;
-    private int green = 204;
-    private int blue = 51;
-    private int alpha = 255; //default no transparency
-
     public DieselTrainDecorator(Vehicle vehicle) {
-        super(vehicle);
+        super(vehicle, 255, 204, 51);
     }
 
     @Override
     public void setTransparent() {
-        this.alpha = 155;
+        color = new Color(color.getRed(), color.getGreen(), color.getBlue(), 155); // Set transparency
     }
 
     @Override
     public void resetTransparent() {
-        this.alpha = 255;
+        color = new Color(color.getRed(), color.getGreen(), color.getBlue(), 255); // Reset transparency
     }
 
     @Override
@@ -30,12 +26,6 @@ public class DieselTrainDecorator extends VehicleDecorator {
 
     @Override
     public void update() {
-        // Handle transparency based on line issue
-        if (decoratedVehicle.getLine().isIssueExist()) {
-            setTransparent();
-        } else {
-            resetTransparent();
-        }
         decoratedVehicle.update();
     }
 
@@ -67,6 +57,7 @@ public class DieselTrainDecorator extends VehicleDecorator {
     @Override
     public void report(PrintStream out) {
         decoratedVehicle.report(out);
+        out.println("Color: " + getColorDescription());
     }
 
     @Override
@@ -94,19 +85,13 @@ public class DieselTrainDecorator extends VehicleDecorator {
         return decoratedVehicle.getLine();
     }
 
-    public int getRed() {
-        return red;
+    private String getColorDescription() {
+        return String.format("RGB(%d, %d, %d), Alpha: %d",
+            color.getRed(), color.getGreen(), color.getBlue(), color.getAlpha());
     }
 
-    public int getGreen() {
-        return green;
-    }
-
-    public int getBlue() {
-        return blue;
-    }
-
-    public int getAlpha() {
-        return alpha;
+    @Override
+    public void setName(String name) {
+        decoratedVehicle.setName(name);
     }
 }

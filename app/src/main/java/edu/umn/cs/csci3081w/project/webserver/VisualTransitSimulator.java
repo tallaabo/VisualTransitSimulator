@@ -1,5 +1,10 @@
 package edu.umn.cs.csci3081w.project.webserver;
 
+import edu.umn.cs.csci3081w.project.model.VehicleDecorator;
+import edu.umn.cs.csci3081w.project.model.SmallBusDecorator;
+import edu.umn.cs.csci3081w.project.model.LargeBusDecorator;
+import edu.umn.cs.csci3081w.project.model.ElectricTrainDecorator;
+import edu.umn.cs.csci3081w.project.model.DieselTrainDecorator;
 import edu.umn.cs.csci3081w.project.model.Bus;
 import edu.umn.cs.csci3081w.project.model.BusFactory;
 import edu.umn.cs.csci3081w.project.model.Counter;
@@ -132,35 +137,35 @@ public class VisualTransitSimulator {
       for (int i = activeVehicles.size() - 1; i >= 0; i--) {
         Vehicle currVehicle = activeVehicles.get(i);
 
-        // //handling transparency
-        // if (currVehicle.getLine().isIssueExist() && currVehicle instanceof VehicleDecorator) {
-        //   if (currVehicle instanceof SmallBusDecorator) {
-        //     ((SmallBusDecorator) currVehicle).setTransparent();
-        //   }
-        //   else if (currVehicle instanceof LargeBusDecorator) {
-        //     ((LargeBusDecorator) currVehicle).setTransparent();
-        //   }
-        //   else if (currVehicle instanceof ElectricTrainDecorator) {
-        //     ((ElectricTrainDecorator) currVehicle).setTransparent();
-        //   }
-        //   else if (currVehicle instanceof DieselTrainDecorator) {
-        //     ((DieselTrainDecorator) currVehicle).setTransparent();
-        //   }
-        // }
-        // else if (currVehicle instanceof VehicleDecorator) {
-        //   if (currVehicle instanceof SmallBusDecorator) {
-        //     ((SmallBusDecorator) currVehicle).resetTransparent();
-        //   }
-        //   else if (currVehicle instanceof LargeBusDecorator) {
-        //     ((LargeBusDecorator) currVehicle).resetTransparent();
-        //   }
-        //   else if (currVehicle instanceof ElectricTrainDecorator) {
-        //     ((ElectricTrainDecorator) currVehicle).resetTransparent();
-        //   }
-        //   else if (currVehicle instanceof DieselTrainDecorator) {
-        //     ((DieselTrainDecorator) currVehicle).resetTransparent();
-        //   }
-        // }
+        //handling transparency
+        if (currVehicle.getLine().isIssueExist() && currVehicle instanceof VehicleDecorator) {
+          if (currVehicle instanceof SmallBusDecorator) {
+            ((SmallBusDecorator) currVehicle).setTransparent();
+          }
+          else if (currVehicle instanceof LargeBusDecorator) {
+            ((LargeBusDecorator) currVehicle).setTransparent();
+          }
+          else if (currVehicle instanceof ElectricTrainDecorator) {
+            ((ElectricTrainDecorator) currVehicle).setTransparent();
+          }
+          else if (currVehicle instanceof DieselTrainDecorator) {
+            ((DieselTrainDecorator) currVehicle).setTransparent();
+          }
+        }
+        else if (currVehicle instanceof VehicleDecorator) {
+          if (currVehicle instanceof SmallBusDecorator) {
+            ((SmallBusDecorator) currVehicle).resetTransparent();
+          }
+          else if (currVehicle instanceof LargeBusDecorator) {
+            ((LargeBusDecorator) currVehicle).resetTransparent();
+          }
+          else if (currVehicle instanceof ElectricTrainDecorator) {
+            ((ElectricTrainDecorator) currVehicle).resetTransparent();
+          }
+          else if (currVehicle instanceof DieselTrainDecorator) {
+            ((DieselTrainDecorator) currVehicle).resetTransparent();
+          }
+        }
 
         currVehicle.update();
         if (currVehicle.isTripComplete()) {

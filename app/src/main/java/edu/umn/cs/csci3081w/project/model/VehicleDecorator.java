@@ -1,5 +1,6 @@
 package edu.umn.cs.csci3081w.project.model;
 
+import java.awt.Color; // Import the Color class
 import java.io.PrintStream;
 import java.util.List;
 
@@ -7,28 +8,32 @@ import com.google.gson.JsonObject;
 
 public abstract class VehicleDecorator extends Vehicle {
     protected Vehicle decoratedVehicle;
-    protected int alpha = 255; // Default to fully opaque
+    protected Color color; // Use Color to manage RGB and alpha
 
-    public VehicleDecorator(Vehicle vehicle) {
+    public VehicleDecorator(Vehicle vehicle, int red, int green, int blue) {
         super(vehicle.getId(), vehicle.getLine(), vehicle.getCapacity(), vehicle.getSpeed(),
               vehicle.getPassengerLoader(), vehicle.getPassengerUnloader());
         if (vehicle == null) {
-            System.out.println("no vehicle");
+            System.out.println("Decorated veh is null");
+            throw new IllegalArgumentException("Decorated vehicle is null");
         }
         this.decoratedVehicle = vehicle;
+        this.color = new Color(red, green, blue, 255); // Default alpha is fully opaque
     }
+    
+
 
     // Transparency Logic
     public void setTransparent() {
-        alpha = 155;
+        color = new Color(color.getRed(), color.getGreen(), color.getBlue(), 155);
     }
 
     public void resetTransparent() {
-        alpha = 255;
+        color = new Color(color.getRed(), color.getGreen(), color.getBlue(), 255);
     }
 
-    public int getAlpha() {
-        return alpha;
+    public Color getColor() {
+        return color;
     }
 
     // Overridden Methods
@@ -39,11 +44,6 @@ public abstract class VehicleDecorator extends Vehicle {
 
     @Override
     public void update() {
-        if (decoratedVehicle.getLine().isIssueExist()) {
-            setTransparent();
-        } else {
-            resetTransparent();
-        }
         decoratedVehicle.update();
     }
 
@@ -95,6 +95,7 @@ public abstract class VehicleDecorator extends Vehicle {
     @Override
     public void report(PrintStream out) {
         decoratedVehicle.report(out);
+        out.println("Color: " + getColorDescription());
     }
 
     @Override
@@ -120,5 +121,11 @@ public abstract class VehicleDecorator extends Vehicle {
     @Override
     public double getDistanceRemaining() {
         return decoratedVehicle.getDistanceRemaining();
+    }
+
+    // Utility method to get color description
+    private String getColorDescription() {
+        return String.format("RGB(%d, %d, %d), Alpha: %d",
+            color.getRed(), color.getGreen(), color.getBlue(), color.getAlpha());
     }
 }

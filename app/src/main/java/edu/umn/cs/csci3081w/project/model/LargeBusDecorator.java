@@ -1,25 +1,22 @@
 package edu.umn.cs.csci3081w.project.model;
 
+import java.awt.Color;
 import java.io.PrintStream;
 import java.util.List;
 
 public class LargeBusDecorator extends VehicleDecorator {
-    private int red = 239;
-    private int green = 130;
-    private int blue = 238;
-
     public LargeBusDecorator(Vehicle vehicle) {
-        super(vehicle);
+        super(vehicle, 239,130,238);
     }
 
     @Override
     public void setTransparent() {
-        this.alpha = 155;
+        color = new Color(color.getRed(), color.getGreen(), color.getBlue(), 155); // Set transparency
     }
 
     @Override
     public void resetTransparent() {
-        this.alpha = 255;
+        color = new Color(color.getRed(), color.getGreen(), color.getBlue(), 255); // Reset transparency
     }
 
     @Override
@@ -29,12 +26,6 @@ public class LargeBusDecorator extends VehicleDecorator {
 
     @Override
     public void update() {
-        // Handle transparency based on line issue
-        if (decoratedVehicle.getLine().isIssueExist()) {
-            setTransparent();
-        } else {
-            resetTransparent();
-        }
         decoratedVehicle.update();
     }
 
@@ -66,6 +57,7 @@ public class LargeBusDecorator extends VehicleDecorator {
     @Override
     public void report(PrintStream out) {
         decoratedVehicle.report(out);
+        out.println("Color: " + getColorDescription());
     }
 
     @Override
@@ -93,19 +85,14 @@ public class LargeBusDecorator extends VehicleDecorator {
         return decoratedVehicle.getLine();
     }
 
-    public int getRed() {
-        return red;
+    @Override
+    public void setName(String name) {
+        decoratedVehicle.setName(name);
     }
 
-    public int getGreen() {
-        return green;
-    }
 
-    public int getBlue() {
-        return blue;
-    }
-
-    public int getAlpha() {
-        return alpha;
+    private String getColorDescription() {
+        return String.format("RGB(%d, %d, %d), Alpha: %d",
+            color.getRed(), color.getGreen(), color.getBlue(), color.getAlpha());
     }
 }

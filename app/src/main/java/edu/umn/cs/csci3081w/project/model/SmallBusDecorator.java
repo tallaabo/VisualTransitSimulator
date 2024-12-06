@@ -1,25 +1,26 @@
 package edu.umn.cs.csci3081w.project.model;
 
+import java.awt.Color;
 import java.io.PrintStream;
 import java.util.List;
 
 public class SmallBusDecorator extends VehicleDecorator {
-    private int red = 122;
-    private int green = 0;
-    private int blue = 25;
-    private int alpha = 255; //default no transparency
-
     public SmallBusDecorator(Vehicle vehicle) {
-        super(vehicle);
+        super(vehicle, 122, 0, 25); // Maroon color
+        if (vehicle == null) {
+            throw new IllegalArgumentException("Base vehicle for SmallBusDecorator cannot be null");
+        }
     }
+
+
     @Override
     public void setTransparent() {
-        this.alpha = 155;
+        color = new Color(color.getRed(), color.getGreen(), color.getBlue(), 155); // Set transparency
     }
 
     @Override
     public void resetTransparent() {
-        this.alpha = 255;
+        color = new Color(color.getRed(), color.getGreen(), color.getBlue(), 255); // Reset transparency
     }
 
     @Override
@@ -29,14 +30,14 @@ public class SmallBusDecorator extends VehicleDecorator {
 
     @Override
     public void update() {
-        // Handle transparency based on line issue
-        if (decoratedVehicle.getLine().isIssueExist()) {
-            setTransparent();
-        } else {
-            resetTransparent();
-        }
         decoratedVehicle.update();
     }
+
+    @Override
+    public void setName(String name) {
+        decoratedVehicle.setName(name);
+    }
+
 
     @Override
     public boolean isTripComplete() {
@@ -66,6 +67,7 @@ public class SmallBusDecorator extends VehicleDecorator {
     @Override
     public void report(PrintStream out) {
         decoratedVehicle.report(out);
+        out.println("Color: " + getColorDescription());
     }
 
     @Override
@@ -93,19 +95,8 @@ public class SmallBusDecorator extends VehicleDecorator {
         return decoratedVehicle.getLine();
     }
 
-    public int getRed() {
-        return red;
-    }
-
-    public int getGreen() {
-        return green;
-    }
-
-    public int getBlue() {
-        return blue;
-    }
-
-    public int getAlpha() {
-        return alpha;
+    private String getColorDescription() {
+        return String.format("RGB(%d, %d, %d), Alpha: %d",
+            color.getRed(), color.getGreen(), color.getBlue(), color.getAlpha());
     }
 }
