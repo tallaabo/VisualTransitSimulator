@@ -31,27 +31,12 @@ public class BusFactory implements VehicleFactory {
           line, SmallBus.CAPACITY, SmallBus.SPEED);
       generatedVehicle = new SmallBusDecorator(generatedVehicle); // decorate smallBus
       storageFacility.decrementSmallBusesNum();
-
-      // // Handling transparency for vehicles on lines with issues
-      // if (generatedVehicle.getLine().isIssueExist() && generatedVehicle instanceof SmallBusDecorator) {
-      //   ((SmallBusDecorator) generatedVehicle).setTransparent();
-      // } else if (generatedVehicle instanceof SmallBusDecorator) {
-      //   ((SmallBusDecorator) generatedVehicle).resetTransparent();
-      // }
     } 
     else if (typeOfVehicle != null && typeOfVehicle.equals(LargeBus.LARGE_BUS_VEHICLE)) {
       generatedVehicle = new LargeBus(counter.getLargeBusIdCounterAndIncrement(), line,
           LargeBus.CAPACITY, LargeBus.SPEED);
       generatedVehicle = new LargeBusDecorator(generatedVehicle); // decorate largeBus  
       storageFacility.decrementLargeBusesNum();
-
-      // // Handling transparency for vehicles on lines with issues
-      // if (generatedVehicle.getLine().isIssueExist() && generatedVehicle instanceof LargeBusDecorator) {
-      //   ((LargeBusDecorator) generatedVehicle).setTransparent();
-      // } else if (generatedVehicle instanceof LargeBusDecorator) {
-      //   ((LargeBusDecorator) generatedVehicle).resetTransparent();
-      // }
-  
     }
     if (generatedVehicle == null) {
       System.out.println("No vehicle generated for line: " + line.getId());

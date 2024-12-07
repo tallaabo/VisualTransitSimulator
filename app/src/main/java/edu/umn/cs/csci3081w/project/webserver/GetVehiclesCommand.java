@@ -5,8 +5,13 @@ import com.google.gson.JsonObject;
 import edu.umn.cs.csci3081w.project.model.Vehicle;
 import edu.umn.cs.csci3081w.project.model.SmallBusDecorator;
 import edu.umn.cs.csci3081w.project.model.LargeBusDecorator;
+import edu.umn.cs.csci3081w.project.model.SmallBus;
 import edu.umn.cs.csci3081w.project.model.ElectricTrainDecorator;
+import edu.umn.cs.csci3081w.project.model.LargeBus;
+import edu.umn.cs.csci3081w.project.model.DieselTrain;
 import edu.umn.cs.csci3081w.project.model.DieselTrainDecorator;
+import edu.umn.cs.csci3081w.project.model.ElectricTrain;
+
 import java.util.List;
 
 public class GetVehiclesCommand extends SimulatorCommand {
@@ -39,15 +44,13 @@ public class GetVehiclesCommand extends SimulatorCommand {
       // Determine vehicle type
       String vehicleType = "";
       if (currVehicle instanceof SmallBusDecorator) {
-        vehicleType = "SmallBus";
+        vehicleType = SmallBus.SMALL_BUS_VEHICLE;
       } else if (currVehicle instanceof LargeBusDecorator) {
-        vehicleType = "LargeBus";
+        vehicleType = LargeBus.LARGE_BUS_VEHICLE;
       } else if (currVehicle instanceof ElectricTrainDecorator) {
-        vehicleType = "ElectricTrain";
+        vehicleType = ElectricTrain.ELECTRIC_TRAIN_VEHICLE;
       } else if (currVehicle instanceof DieselTrainDecorator) {
-        vehicleType = "DieselTrain";
-      } else {
-        vehicleType = currVehicle.getClass().getSimpleName();
+        vehicleType = DieselTrain.DIESEL_TRAIN_VEHICLE;
       }
       s.addProperty("type", vehicleType);
 

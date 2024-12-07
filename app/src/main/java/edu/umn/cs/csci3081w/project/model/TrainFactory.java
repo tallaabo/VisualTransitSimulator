@@ -33,14 +33,6 @@ public class TrainFactory implements VehicleFactory {
           ElectricTrain.SPEED);
       generatedVehicle = new ElectricTrainDecorator(generatedVehicle);
       storageFacility.decrementElectricTrainsNum();
-
-      // // Handling transparency for vehicles on lines with issues
-      // if (generatedVehicle.getLine().isIssueExist() && generatedVehicle instanceof ElectricTrainDecorator) {
-      //   ((ElectricTrainDecorator) generatedVehicle).setTransparent();
-      // } else if (generatedVehicle instanceof ElectricTrainDecorator) {
-      //   ((ElectricTrainDecorator) generatedVehicle).resetTransparent();
-      // }
-
     } 
     else if (typeOfVehicle != null && typeOfVehicle.equals(DieselTrain.DIESEL_TRAIN_VEHICLE)) {
       generatedVehicle = new DieselTrain(counter.getDieselTrainIdCounterAndIncrement(),
@@ -48,15 +40,11 @@ public class TrainFactory implements VehicleFactory {
           DieselTrain.SPEED);
       generatedVehicle = new DieselTrainDecorator(generatedVehicle);
       storageFacility.decrementDieselTrainsNum();
-
-      // // Handling transparency for vehicles on lines with issues
-      // if (generatedVehicle.getLine().isIssueExist() && generatedVehicle instanceof DieselTrainDecorator) {
-      //   ((DieselTrainDecorator) generatedVehicle).setTransparent();
-      // } else if (generatedVehicle instanceof DieselTrainDecorator) {
-      //   ((DieselTrainDecorator) generatedVehicle).resetTransparent();
-      // }
     }
 
+    if (generatedVehicle == null) {
+      System.out.println("No vehicle generated for line: " + line.getId());
+    }
     return generatedVehicle;
   }
 
