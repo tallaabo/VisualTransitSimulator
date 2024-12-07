@@ -4,6 +4,7 @@ import com.google.gson.JsonObject;
 import java.io.PrintStream;
 import java.util.ArrayList;
 import java.util.List;
+import java.awt.Color;
 
 public abstract class Vehicle implements VehicleObserver {
   public static boolean TESTING = false;
@@ -22,6 +23,7 @@ public abstract class Vehicle implements VehicleObserver {
   private List<Integer> carbonEmissionHistory;
   private VehicleConcreteSubject vehicleConcreteSubject;
   private JsonObject testOutput;
+  private Color color;
 
 
   /**
@@ -310,5 +312,9 @@ public abstract class Vehicle implements VehicleObserver {
 
   public void setVehicleSubject(VehicleConcreteSubject vehicleConcreteSubject) {
     this.vehicleConcreteSubject = vehicleConcreteSubject;
+  }
+
+  public Color getColor() {
+    return color;
   }
 }

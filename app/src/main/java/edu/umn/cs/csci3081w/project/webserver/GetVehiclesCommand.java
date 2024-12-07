@@ -3,7 +3,6 @@ package edu.umn.cs.csci3081w.project.webserver;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import edu.umn.cs.csci3081w.project.model.Vehicle;
-import edu.umn.cs.csci3081w.project.model.VehicleDecorator;
 import edu.umn.cs.csci3081w.project.model.SmallBusDecorator;
 import edu.umn.cs.csci3081w.project.model.LargeBusDecorator;
 import edu.umn.cs.csci3081w.project.model.ElectricTrainDecorator;
@@ -62,22 +61,11 @@ public class GetVehiclesCommand extends SimulatorCommand {
 
       // Dynamic color from decorator
       JsonObject colorJsonObject = new JsonObject();
-      if (currVehicle == null) {
-        System.out.println("currVehicle is null");
-      }
-      if (currVehicle != null && currVehicle instanceof VehicleDecorator) {
-        VehicleDecorator decoratedVehicle = (VehicleDecorator) currVehicle;
-        colorJsonObject.addProperty("r", decoratedVehicle.getColor().getRed());
-        colorJsonObject.addProperty("g", decoratedVehicle.getColor().getGreen());
-        colorJsonObject.addProperty("b", decoratedVehicle.getColor().getBlue());
-        colorJsonObject.addProperty("alpha", decoratedVehicle.getColor().getAlpha());
-      } else {
-        // Default color for non-decorated vehicles
-        colorJsonObject.addProperty("r", 255);
-        colorJsonObject.addProperty("g", 255);
-        colorJsonObject.addProperty("b", 255);
-        colorJsonObject.addProperty("alpha", 255);
-      }
+      colorJsonObject.addProperty("r", currVehicle.getColor().getRed());
+      colorJsonObject.addProperty("g", currVehicle.getColor().getGreen());
+      colorJsonObject.addProperty("b", currVehicle.getColor().getBlue());
+      colorJsonObject.addProperty("alpha", currVehicle.getColor().getAlpha());
+
       s.add("color", colorJsonObject);
 
       vehiclesArray.add(s);

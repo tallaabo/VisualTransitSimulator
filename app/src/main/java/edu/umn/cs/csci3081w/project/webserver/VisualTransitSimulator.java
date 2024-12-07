@@ -1,10 +1,5 @@
 package edu.umn.cs.csci3081w.project.webserver;
 
-import edu.umn.cs.csci3081w.project.model.VehicleDecorator;
-import edu.umn.cs.csci3081w.project.model.SmallBusDecorator;
-import edu.umn.cs.csci3081w.project.model.LargeBusDecorator;
-import edu.umn.cs.csci3081w.project.model.ElectricTrainDecorator;
-import edu.umn.cs.csci3081w.project.model.DieselTrainDecorator;
 import edu.umn.cs.csci3081w.project.model.Bus;
 import edu.umn.cs.csci3081w.project.model.BusFactory;
 import edu.umn.cs.csci3081w.project.model.Counter;
@@ -14,6 +9,7 @@ import edu.umn.cs.csci3081w.project.model.Train;
 import edu.umn.cs.csci3081w.project.model.TrainFactory;
 import edu.umn.cs.csci3081w.project.model.Vehicle;
 import edu.umn.cs.csci3081w.project.model.VehicleConcreteSubject;
+import edu.umn.cs.csci3081w.project.model.VehicleDecorator;
 import edu.umn.cs.csci3081w.project.model.VehicleFactory;
 import java.util.ArrayList;
 import java.util.List;
@@ -102,50 +98,52 @@ public class VisualTransitSimulator {
   /**
    * Updates the simulation at each step.
    */
+
   public void update() {
     if (!paused) {
       simulationTimeElapsed++;
       if (simulationTimeElapsed > numTimeSteps) {
         return;
       }
-      System.out.println("~~~~The simulation time is now at time step "
-          + simulationTimeElapsed + "~~~~");
-      // generate vehicles
+      System.out.println("~~~~The simulation time is now at time step " + simulationTimeElapsed + "~~~~");
+
+      // Generate vehicles
       for (int i = 0; i < timeSinceLastVehicle.size(); i++) {
         Line line = lines.get(i);
         if (timeSinceLastVehicle.get(i) <= 0) {
           Vehicle generatedVehicle = null;
           if (line.getType().equals(Line.BUS_LINE) && !line.isIssueExist()) {
             generatedVehicle = busFactory.generateVehicle(line.shallowCopy());
-          } 
-          else if (line.getType().equals(Line.TRAIN_LINE) && !line.isIssueExist()) {
+          } else if (line.getType().equals(Line.TRAIN_LINE) && !line.isIssueExist()) {
             generatedVehicle = trainFactory.generateVehicle(line.shallowCopy());
           }
-          if (line.getType().equals(Line.TRAIN_LINE) || line.getType().equals(Line.BUS_LINE)) {
-            if (generatedVehicle != null && !line.isIssueExist()) {
-              activeVehicles.add(generatedVehicle);
-            }
-            timeSinceLastVehicle.set(i, vehicleStartTimings.get(i));
-            timeSinceLastVehicle.set(i, timeSinceLastVehicle.get(i) - 1);
+          if (generatedVehicle != null && !line.isIssueExist()) {
+            activeVehicles.add(generatedVehicle);
           }
+          timeSinceLastVehicle.set(i, vehicleStartTimings.get(i));
         } else {
           if (!line.isIssueExist()) {
             timeSinceLastVehicle.set(i, timeSinceLastVehicle.get(i) - 1);
           }
         }
       }
-      // update vehicles
+
+      // Update vehicles and apply transparency
       for (int i = activeVehicles.size() - 1; i >= 0; i--) {
         Vehicle currVehicle = activeVehicles.get(i);
 
-        // Handling transparency for vehicles on lines with issues
-        if (currVehicle.getLine().isIssueExist() && currVehicle instanceof VehicleDecorator) {
-          ((VehicleDecorator) currVehicle).setTransparent();
-        } else if (currVehicle instanceof VehicleDecorator) {
-          ((VehicleDecorator) currVehicle).resetTransparent();
+        // Apply transparency logic
+        if (currVehicle instanceof VehicleDecorator) {
+          VehicleDecorator decorator = (VehicleDecorator) currVehicle;
+          if (currVehicle.getLine().isIssueExist()) {
+            decorator.setTransparent();
+          } else {
+            decorator.resetTransparent();
+          }
         }
 
         currVehicle.update();
+
         if (currVehicle.isTripComplete()) {
           Vehicle completedTripVehicle = activeVehicles.remove(i);
           completedTripVehicles.add(completedTripVehicle);
@@ -155,22 +153,24 @@ public class VisualTransitSimulator {
             trainFactory.returnVehicle(completedTripVehicle);
           }
         } else {
-          if (VisualTransitSimulator.LOGGING) {
+          if (LOGGING) {
             currVehicle.report(System.out);
           }
         }
       }
-      // update lines
-      for (int i = 0; i < lines.size(); i++) {
-        Line currLine = lines.get(i);
+
+      // Update lines
+      for (Line currLine : lines) {
         currLine.update();
-        if (VisualTransitSimulator.LOGGING) {
+        if (LOGGING) {
           currLine.report(System.out);
         }
       }
+
       vehicleConcreteSubject.notifyObservers();
     }
   }
+
 
   public List<Line> getLines() {
     return lines;

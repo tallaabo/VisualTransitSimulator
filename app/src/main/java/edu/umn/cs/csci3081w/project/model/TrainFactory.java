@@ -28,17 +28,33 @@ public class TrainFactory implements VehicleFactory {
     Vehicle generatedVehicle = null;
 
     if (typeOfVehicle != null && typeOfVehicle.equals(ElectricTrain.ELECTRIC_TRAIN_VEHICLE)) {
-      Vehicle electricTrain = new ElectricTrain(counter.getElectricTrainIdCounterAndIncrement(),
+      generatedVehicle = new ElectricTrain(counter.getElectricTrainIdCounterAndIncrement(),
           line, ElectricTrain.CAPACITY,
           ElectricTrain.SPEED);
+      generatedVehicle = new ElectricTrainDecorator(generatedVehicle);
       storageFacility.decrementElectricTrainsNum();
-      generatedVehicle = new ElectricTrainDecorator(electricTrain);
-    } else if (typeOfVehicle != null && typeOfVehicle.equals(DieselTrain.DIESEL_TRAIN_VEHICLE)) {
-      Vehicle dieselTrain = new DieselTrain(counter.getDieselTrainIdCounterAndIncrement(),
+
+      // // Handling transparency for vehicles on lines with issues
+      // if (generatedVehicle.getLine().isIssueExist() && generatedVehicle instanceof ElectricTrainDecorator) {
+      //   ((ElectricTrainDecorator) generatedVehicle).setTransparent();
+      // } else if (generatedVehicle instanceof ElectricTrainDecorator) {
+      //   ((ElectricTrainDecorator) generatedVehicle).resetTransparent();
+      // }
+
+    } 
+    else if (typeOfVehicle != null && typeOfVehicle.equals(DieselTrain.DIESEL_TRAIN_VEHICLE)) {
+      generatedVehicle = new DieselTrain(counter.getDieselTrainIdCounterAndIncrement(),
           line, DieselTrain.CAPACITY,
           DieselTrain.SPEED);
+      generatedVehicle = new DieselTrainDecorator(generatedVehicle);
       storageFacility.decrementDieselTrainsNum();
-      generatedVehicle = new DieselTrainDecorator(dieselTrain);
+
+      // // Handling transparency for vehicles on lines with issues
+      // if (generatedVehicle.getLine().isIssueExist() && generatedVehicle instanceof DieselTrainDecorator) {
+      //   ((DieselTrainDecorator) generatedVehicle).setTransparent();
+      // } else if (generatedVehicle instanceof DieselTrainDecorator) {
+      //   ((DieselTrainDecorator) generatedVehicle).resetTransparent();
+      // }
     }
 
     return generatedVehicle;
