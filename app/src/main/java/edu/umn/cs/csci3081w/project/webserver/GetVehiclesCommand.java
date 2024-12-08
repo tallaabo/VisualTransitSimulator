@@ -35,7 +35,8 @@ public class GetVehiclesCommand extends SimulatorCommand {
     data.addProperty("command", "updateVehicles");
     JsonArray vehiclesArray = new JsonArray();
 
-    for (Vehicle currVehicle : vehicles) {
+    for (int i = 0; i < vehicles.size(); i++) {
+      Vehicle currVehicle = vehicles.get(i);
       JsonObject s = new JsonObject();
       s.addProperty("id", currVehicle.getId());
       s.addProperty("numPassengers", currVehicle.getPassengers().size());

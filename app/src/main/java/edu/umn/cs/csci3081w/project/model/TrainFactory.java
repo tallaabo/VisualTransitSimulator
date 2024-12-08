@@ -42,7 +42,7 @@ public class TrainFactory implements VehicleFactory {
       storageFacility.decrementDieselTrainsNum();
     }
 
-    if (generatedVehicle == null) {
+    if (typeOfVehicle == null) {
       System.out.println("No vehicle generated for line: " + line.getId());
     }
     return generatedVehicle;
@@ -50,9 +50,9 @@ public class TrainFactory implements VehicleFactory {
 
   @Override
   public void returnVehicle(Vehicle vehicle) {
-    if (vehicle instanceof ElectricTrain || vehicle instanceof ElectricTrainDecorator) {
+    if (vehicle instanceof ElectricTrain) {
       storageFacility.incrementElectricTrainsNum();
-    } else if (vehicle instanceof DieselTrain || vehicle instanceof DieselTrainDecorator) {
+    } else if (vehicle instanceof DieselTrain) {
       storageFacility.incrementDieselTrainsNum();
     }
   }

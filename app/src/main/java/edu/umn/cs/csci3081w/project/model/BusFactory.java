@@ -38,7 +38,7 @@ public class BusFactory implements VehicleFactory {
       generatedVehicle = new LargeBusDecorator(generatedVehicle); // decorate largeBus  
       storageFacility.decrementLargeBusesNum();
     }
-    if (generatedVehicle == null) {
+    if (typeOfVehicle == null) {
       System.out.println("No vehicle generated for line: " + line.getId());
     }
     return generatedVehicle;
@@ -46,9 +46,9 @@ public class BusFactory implements VehicleFactory {
 
   @Override
   public void returnVehicle(Vehicle vehicle) {
-    if (vehicle instanceof SmallBus || vehicle instanceof SmallBusDecorator) {
+    if (vehicle instanceof SmallBus) {
       storageFacility.incrementSmallBusesNum();
-    } else if (vehicle instanceof LargeBus || vehicle instanceof LargeBusDecorator) {
+    } else if (vehicle instanceof LargeBus) {
       storageFacility.incrementLargeBusesNum();
     }
   }

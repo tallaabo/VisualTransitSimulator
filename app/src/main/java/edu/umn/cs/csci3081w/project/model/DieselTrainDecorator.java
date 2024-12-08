@@ -3,7 +3,8 @@ package edu.umn.cs.csci3081w.project.model;
 import java.awt.Color;
 
 public class DieselTrainDecorator extends VehicleDecorator {
-
+    protected Color color;
+    
     public DieselTrainDecorator(Vehicle vehicle) {
         super(vehicle);
         // Initialize the color field to the default ElectricTrain color
@@ -12,17 +13,11 @@ public class DieselTrainDecorator extends VehicleDecorator {
 
     @Override
     public void setTransparent() {
-        if (color == null) {
-            throw new IllegalStateException("Color is null in setTransparent()");
-        }
         color = new Color(color.getRed(), color.getGreen(), color.getBlue(), 155); // Set transparency
     }
 
     @Override
     public void resetTransparent() {
-        if (color == null) {
-            throw new IllegalStateException("Color is null in resetTransparent()");
-        }
         color = new Color(color.getRed(), color.getGreen(), color.getBlue(), 255); // Reset transparency
     }
 

@@ -3,7 +3,8 @@ package edu.umn.cs.csci3081w.project.model;
 import java.awt.Color;
 
 public class ElectricTrainDecorator extends VehicleDecorator {
-
+    protected Color color;
+    
     public ElectricTrainDecorator(Vehicle vehicle) {
         super(vehicle);
         // Initialize the color field to the default ElectricTrain color
