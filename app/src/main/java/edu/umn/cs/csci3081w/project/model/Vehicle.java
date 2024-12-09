@@ -23,7 +23,7 @@ public abstract class Vehicle implements VehicleObserver {
   private List<Integer> carbonEmissionHistory;
   private VehicleConcreteSubject vehicleConcreteSubject;
   private JsonObject testOutput;
-  private Color color;
+  protected Color color;
 
 
   /**
@@ -51,6 +51,7 @@ public abstract class Vehicle implements VehicleObserver {
     setPosition(new Position(nextStop.getPosition().getLongitude(),
         nextStop.getPosition().getLatitude()));
     carbonEmissionHistory = new ArrayList<Integer>();
+    this.color = new Color(255, 255, 255, 255);
   }
 
   public abstract void report(PrintStream out);

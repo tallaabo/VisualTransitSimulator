@@ -3,7 +3,7 @@ package edu.umn.cs.csci3081w.project.model;
 import java.awt.Color;
 
 public class DieselTrainDecorator extends VehicleDecorator {
-    protected Color color;
+    // protected Color color;
     
     public DieselTrainDecorator(Vehicle vehicle) {
         super(vehicle);

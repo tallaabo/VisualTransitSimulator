@@ -49,10 +49,17 @@ public class TrainFactory implements VehicleFactory {
 
   @Override
   public void returnVehicle(Vehicle vehicle) {
-    if (vehicle instanceof ElectricTrain) {
+    if (vehicle instanceof ElectricTrain || vehicle instanceof ElectricTrainDecorator) {
+      // returned electric
+      System.out.println("returned Electric");
       storageFacility.incrementElectricTrainsNum();
-    } else if (vehicle instanceof DieselTrain) {
+    } else if (vehicle instanceof DieselTrain || vehicle instanceof DieselTrainDecorator) {
+      // returned diesel
+      System.out.println("returned Diesel");
       storageFacility.incrementDieselTrainsNum();
+    }
+    else {
+      System.out.println("unexpected type");
     }
   }
 

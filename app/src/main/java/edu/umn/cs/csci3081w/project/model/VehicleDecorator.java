@@ -7,7 +7,7 @@ import java.util.List;
 
 public abstract class VehicleDecorator extends Vehicle {
     protected Vehicle decoratedVehicle;
-    protected Color color;
+    //protected Color color;
 
     public VehicleDecorator(Vehicle vehicle) {
         super(vehicle.getId(), vehicle.getLine(), vehicle.getCapacity(), vehicle.getSpeed(),
@@ -16,7 +16,7 @@ public abstract class VehicleDecorator extends Vehicle {
         if (decoratedVehicle == null) {
             throw new IllegalArgumentException("VehicleDecorator cannot be null");
         }
-        this.color = vehicle.getColor();
+        //this.color = vehicle.getColor();
     }
 
     // Transparency Logic
