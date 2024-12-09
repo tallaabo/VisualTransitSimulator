@@ -31,8 +31,7 @@ public class BusFactory implements VehicleFactory {
           line, SmallBus.CAPACITY, SmallBus.SPEED);
       generatedVehicle = new SmallBusDecorator(generatedVehicle); // decorate smallBus
       storageFacility.decrementSmallBusesNum();
-    } 
-    else if (typeOfVehicle != null && typeOfVehicle.equals(LargeBus.LARGE_BUS_VEHICLE)) {
+    } else if (typeOfVehicle != null && typeOfVehicle.equals(LargeBus.LARGE_BUS_VEHICLE)) {
       generatedVehicle = new LargeBus(counter.getLargeBusIdCounterAndIncrement(), line,
           LargeBus.CAPACITY, LargeBus.SPEED);
       generatedVehicle = new LargeBusDecorator(generatedVehicle); // decorate largeBus  
