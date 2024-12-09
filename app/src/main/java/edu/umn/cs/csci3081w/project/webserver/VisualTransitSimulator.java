@@ -6,7 +6,9 @@ import edu.umn.cs.csci3081w.project.model.BusFactory;
 import edu.umn.cs.csci3081w.project.model.Counter;
 import edu.umn.cs.csci3081w.project.model.DieselTrainDecorator;
 import edu.umn.cs.csci3081w.project.model.ElectricTrainDecorator;
+import edu.umn.cs.csci3081w.project.model.LargeBusDecorator;
 import edu.umn.cs.csci3081w.project.model.Line;
+import edu.umn.cs.csci3081w.project.model.SmallBusDecorator;
 import edu.umn.cs.csci3081w.project.model.StorageFacility;
 import edu.umn.cs.csci3081w.project.model.Train;
 import edu.umn.cs.csci3081w.project.model.TrainFactory;
@@ -150,7 +152,7 @@ public class VisualTransitSimulator {
         if (currVehicle.isTripComplete()) {
           Vehicle completedTripVehicle = activeVehicles.remove(i);
           completedTripVehicles.add(completedTripVehicle);
-          if (completedTripVehicle instanceof Bus) {
+          if (completedTripVehicle instanceof Bus || completedTripVehicle instanceof SmallBusDecorator || completedTripVehicle instanceof LargeBusDecorator) {
             busFactory.returnVehicle(completedTripVehicle);
           } else if (completedTripVehicle instanceof Train || completedTripVehicle instanceof DieselTrainDecorator || completedTripVehicle instanceof ElectricTrainDecorator) {
             trainFactory.returnVehicle(completedTripVehicle);

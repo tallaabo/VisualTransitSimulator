@@ -46,9 +46,9 @@ public class BusFactory implements VehicleFactory {
 
   @Override
   public void returnVehicle(Vehicle vehicle) {
-    if (vehicle instanceof SmallBus) {
+    if (vehicle instanceof SmallBus || vehicle instanceof SmallBusDecorator) {
       storageFacility.incrementSmallBusesNum();
-    } else if (vehicle instanceof LargeBus) {
+    } else if (vehicle instanceof LargeBus || vehicle instanceof LargeBusDecorator) {
       storageFacility.incrementLargeBusesNum();
     }
   }
