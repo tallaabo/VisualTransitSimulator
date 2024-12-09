@@ -8,6 +8,8 @@
 #### Distribution of Work
 **Step 1: Please, provide here a brief description (one short paragraph) of the distribution of work across your team. You can refine this description as you carry out the project iteration.**
 
+Each member will tackle 4 of the tasks provided within the right up. We will communicate about any blockers we face and work as a team to assist one another. 
+
 ### Project Responsibilities of the Individual
 * Individually, contribute to the success of the team according to the policies and schedule agreed upon by all team members. Individually, create the opportunity for everyone in your group to succeed at being a good team member - don't do all the work yourself.
 
@@ -24,6 +26,9 @@ Establish your own additional team policies around the following aspects:
 #### Additional Expectations and Responsabilities
 **Step 2: Please, describe here (using as much text as you need) additional expections and responsabilities for this project iteration**.
 
+The expectation is to meet in person or virtually once per week. We also are expected to update one another via text whenever a task is finished or if a blocker has occurred. 
+
 ## Team Member Names
 **Step 3: Please enter your name. Each one of the team members should add the name through a different commit. For example, student A adds their name and commits, then student B adds their name and commits.**
 Abdirahman Hassan (Aman).
+Alex
