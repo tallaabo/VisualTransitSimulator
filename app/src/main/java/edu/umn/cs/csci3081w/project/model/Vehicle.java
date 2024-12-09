@@ -4,9 +4,10 @@ import com.google.gson.JsonObject;
 import java.io.PrintStream;
 import java.util.ArrayList;
 import java.util.List;
+import edu.umn.cs.csci3081w.project.model.TestOutputHandler;
 
 public abstract class Vehicle implements VehicleObserver {
-  public static boolean TESTING = false;
+  //public static boolean TESTING = false;
   private int id;
   private int capacity;
   //the speed is in distance over a time unit
@@ -21,7 +22,8 @@ public abstract class Vehicle implements VehicleObserver {
   private Stop nextStop;
   private List<Integer> carbonEmissionHistory;
   private VehicleConcreteSubject vehicleConcreteSubject;
-  private JsonObject testOutput;
+  //private JsonObject testOutput;
+  private TestOutputHandler testOutputHandler;
 
 
   /**
@@ -49,6 +51,11 @@ public abstract class Vehicle implements VehicleObserver {
     setPosition(new Position(nextStop.getPosition().getLongitude(),
         nextStop.getPosition().getLatitude()));
     carbonEmissionHistory = new ArrayList<Integer>();
+  }
+
+   // Constructor with dependency injection
+  public Vehicle(TestOutputHandler testOutputHandler) {
+    this.testOutputHandler = testOutputHandler;
   }
 
   public abstract void report(PrintStream out);
@@ -283,8 +290,8 @@ public abstract class Vehicle implements VehicleObserver {
           + System.lineSeparator());
 
       data.addProperty("text", stringBuilder.toString());
-      if (TESTING) {
-        testOutput = data;
+      if (testOutputHandler != null) {
+        testOutputHandler.handleTestOutput(data);
       } else {
         vehicleConcreteSubject.getSession().sendJson(data);
       }
@@ -294,8 +301,8 @@ public abstract class Vehicle implements VehicleObserver {
       JsonObject data = new JsonObject();
       data.addProperty("command", "observedVehicle");
       data.addProperty("text", "");
-      if (TESTING) {
-        testOutput = data;
+      if (testOutputHandler != null) {
+        testOutputHandler.handleTestOutput(data);
       } else {
         vehicleConcreteSubject.getSession().sendJson(data);
       }
@@ -304,9 +311,9 @@ public abstract class Vehicle implements VehicleObserver {
     }
   }
 
-  public JsonObject getTestOutput() {
-    return testOutput;
-  }
+  //public JsonObject getTestOutput() {
+  //  return testOutput;
+  //}
 
   public void setVehicleSubject(VehicleConcreteSubject vehicleConcreteSubject) {
     this.vehicleConcreteSubject = vehicleConcreteSubject;
