@@ -41,6 +41,7 @@ public class BusFactory implements VehicleFactory {
     if (typeOfVehicle == null) {
       System.out.println("No vehicle generated for line: " + line.getId());
     }
+
     return generatedVehicle;
   }
 

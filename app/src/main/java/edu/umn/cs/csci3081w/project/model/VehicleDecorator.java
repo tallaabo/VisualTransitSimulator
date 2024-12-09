@@ -35,7 +35,6 @@ public abstract class VehicleDecorator extends Vehicle {
         decoratedVehicle.report(out);
     }
 
-    // Utility method to get color description
     @Override
     public Color getColor() {
         return color;
