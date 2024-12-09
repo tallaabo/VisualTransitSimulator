@@ -4,13 +4,12 @@ import com.google.gson.JsonObject;
 import java.io.PrintStream;
 import java.util.ArrayList;
 import java.util.List;
+import java.awt.Color;
 import edu.umn.cs.csci3081w.project.model.TestOutputHandler;
 
 public abstract class Vehicle implements VehicleObserver {
-  //public static boolean TESTING = false;
   private int id;
   private int capacity;
-  //the speed is in distance over a time unit
   private double speed;
   private PassengerLoader loader;
   private PassengerUnloader unloader;
@@ -22,7 +21,7 @@ public abstract class Vehicle implements VehicleObserver {
   private Stop nextStop;
   private List<Integer> carbonEmissionHistory;
   private VehicleConcreteSubject vehicleConcreteSubject;
-  //private JsonObject testOutput;
+  protected Color color;
   private TestOutputHandler testOutputHandler;
 
 
@@ -51,6 +50,7 @@ public abstract class Vehicle implements VehicleObserver {
     setPosition(new Position(nextStop.getPosition().getLongitude(),
         nextStop.getPosition().getLatitude()));
     carbonEmissionHistory = new ArrayList<Integer>();
+    this.color = new Color(255, 255, 255, 255);
   }
 
    // Constructor with dependency injection
@@ -317,5 +317,9 @@ public abstract class Vehicle implements VehicleObserver {
 
   public void setVehicleSubject(VehicleConcreteSubject vehicleConcreteSubject) {
     this.vehicleConcreteSubject = vehicleConcreteSubject;
+  }
+
+  public Color getColor() {
+    return color;
   }
 }

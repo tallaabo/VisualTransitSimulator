@@ -29,20 +29,26 @@ public class BusFactory implements VehicleFactory {
     if (typeOfVehicle != null && typeOfVehicle.equals(SmallBus.SMALL_BUS_VEHICLE)) {
       generatedVehicle = new SmallBus(counter.getSmallBusIdCounterAndIncrement(),
           line, SmallBus.CAPACITY, SmallBus.SPEED);
+      generatedVehicle = new SmallBusDecorator(generatedVehicle); // decorate smallBus
       storageFacility.decrementSmallBusesNum();
     } else if (typeOfVehicle != null && typeOfVehicle.equals(LargeBus.LARGE_BUS_VEHICLE)) {
       generatedVehicle = new LargeBus(counter.getLargeBusIdCounterAndIncrement(), line,
           LargeBus.CAPACITY, LargeBus.SPEED);
+      generatedVehicle = new LargeBusDecorator(generatedVehicle); // decorate largeBus  
       storageFacility.decrementLargeBusesNum();
     }
+    if (typeOfVehicle == null) {
+      System.out.println("No vehicle generated for line: " + line.getId());
+    }
+
     return generatedVehicle;
   }
 
   @Override
   public void returnVehicle(Vehicle vehicle) {
-    if (vehicle instanceof SmallBus) {
+    if (vehicle instanceof SmallBus || vehicle instanceof SmallBusDecorator) {
       storageFacility.incrementSmallBusesNum();
-    } else if (vehicle instanceof LargeBus) {
+    } else if (vehicle instanceof LargeBus || vehicle instanceof LargeBusDecorator) {
       storageFacility.incrementLargeBusesNum();
     }
   }

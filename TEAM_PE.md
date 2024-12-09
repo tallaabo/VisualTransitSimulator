@@ -30,5 +30,5 @@ The expectation is to meet in person or virtually once per week. We also are exp
 
 ## Team Member Names
 **Step 3: Please enter your name. Each one of the team members should add the name through a different commit. For example, student A adds their name and commits, then student B adds their name and commits.**
-
+Abdirahman Hassan (Aman).
 Alex

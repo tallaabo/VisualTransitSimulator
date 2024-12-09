@@ -31,23 +31,35 @@ public class TrainFactory implements VehicleFactory {
       generatedVehicle = new ElectricTrain(counter.getElectricTrainIdCounterAndIncrement(),
           line, ElectricTrain.CAPACITY,
           ElectricTrain.SPEED);
+      generatedVehicle = new ElectricTrainDecorator(generatedVehicle);
       storageFacility.decrementElectricTrainsNum();
     } else if (typeOfVehicle != null && typeOfVehicle.equals(DieselTrain.DIESEL_TRAIN_VEHICLE)) {
       generatedVehicle = new DieselTrain(counter.getDieselTrainIdCounterAndIncrement(),
           line, DieselTrain.CAPACITY,
           DieselTrain.SPEED);
+      generatedVehicle = new DieselTrainDecorator(generatedVehicle);
       storageFacility.decrementDieselTrainsNum();
     }
 
+    if (typeOfVehicle == null) {
+      System.out.println("No vehicle generated for line: " + line.getId());
+    }
     return generatedVehicle;
   }
 
   @Override
   public void returnVehicle(Vehicle vehicle) {
-    if (vehicle instanceof ElectricTrain) {
+    if (vehicle instanceof ElectricTrain || vehicle instanceof ElectricTrainDecorator) {
+      // returned electric
+      System.out.println("returned Electric");
       storageFacility.incrementElectricTrainsNum();
-    } else if (vehicle instanceof DieselTrain) {
+    } else if (vehicle instanceof DieselTrain || vehicle instanceof DieselTrainDecorator) {
+      // returned diesel
+      System.out.println("returned Diesel");
       storageFacility.incrementDieselTrainsNum();
+    }
+    else {
+      System.out.println("unexpected type");
     }
   }
 

@@ -1,9 +1,14 @@
 package edu.umn.cs.csci3081w.project.webserver;
 
+import edu.umn.cs.csci3081w.project.model.VehicleDecorator;
 import edu.umn.cs.csci3081w.project.model.Bus;
 import edu.umn.cs.csci3081w.project.model.BusFactory;
 import edu.umn.cs.csci3081w.project.model.Counter;
+import edu.umn.cs.csci3081w.project.model.DieselTrainDecorator;
+import edu.umn.cs.csci3081w.project.model.ElectricTrainDecorator;
+import edu.umn.cs.csci3081w.project.model.LargeBusDecorator;
 import edu.umn.cs.csci3081w.project.model.Line;
+import edu.umn.cs.csci3081w.project.model.SmallBusDecorator;
 import edu.umn.cs.csci3081w.project.model.StorageFacility;
 import edu.umn.cs.csci3081w.project.model.Train;
 import edu.umn.cs.csci3081w.project.model.TrainFactory;
@@ -128,16 +133,28 @@ public class VisualTransitSimulator {
           }
         }
       }
-      // update vehicles
+      // Update vehicles and apply transparency
       for (int i = activeVehicles.size() - 1; i >= 0; i--) {
         Vehicle currVehicle = activeVehicles.get(i);
+
+        // Apply transparency logic
+        if (currVehicle instanceof VehicleDecorator) {
+          VehicleDecorator decorator = (VehicleDecorator) currVehicle;
+          if (currVehicle.getLine().isIssueExist()) {
+            decorator.setTransparent();
+          } else {
+            decorator.resetTransparent();
+          }
+        }
+
         currVehicle.update();
+
         if (currVehicle.isTripComplete()) {
           Vehicle completedTripVehicle = activeVehicles.remove(i);
           completedTripVehicles.add(completedTripVehicle);
-          if (completedTripVehicle instanceof Bus) {
+          if (completedTripVehicle instanceof Bus || completedTripVehicle instanceof SmallBusDecorator || completedTripVehicle instanceof LargeBusDecorator) {
             busFactory.returnVehicle(completedTripVehicle);
-          } else if (completedTripVehicle instanceof Train) {
+          } else if (completedTripVehicle instanceof Train || completedTripVehicle instanceof DieselTrainDecorator || completedTripVehicle instanceof ElectricTrainDecorator) {
             trainFactory.returnVehicle(completedTripVehicle);
           }
         } else {
@@ -146,7 +163,7 @@ public class VisualTransitSimulator {
           }
         }
       }
-      // update lines
+
       for (int i = 0; i < lines.size(); i++) {
         Line currLine = lines.get(i);
         currLine.update();
@@ -157,6 +174,7 @@ public class VisualTransitSimulator {
       vehicleConcreteSubject.notifyObservers();
     }
   }
+
 
   public List<Line> getLines() {
     return lines;
