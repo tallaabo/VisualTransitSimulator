@@ -311,9 +311,6 @@ public abstract class Vehicle implements VehicleObserver {
     }
   }
 
-  //public JsonObject getTestOutput() {
-  //  return testOutput;
-  //}
 
   public void setVehicleSubject(VehicleConcreteSubject vehicleConcreteSubject) {
     this.vehicleConcreteSubject = vehicleConcreteSubject;
