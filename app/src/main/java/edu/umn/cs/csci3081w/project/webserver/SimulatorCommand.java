@@ -3,7 +3,7 @@ package edu.umn.cs.csci3081w.project.webserver;
 import com.google.gson.JsonObject;
 
 /**
- * Abstract class for simulator commands
+ * Abstract class for simulator commands.
  */
 public abstract class SimulatorCommand {
   

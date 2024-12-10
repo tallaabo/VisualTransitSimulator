@@ -3,12 +3,10 @@ package edu.umn.cs.csci3081w.project.model;
 /**
  * A bus generation strategy implementation for nighttime operations that determines
  * which type of bus to generate based on a cyclic pattern.
- * 
  * This strategy follows a specific pattern of generating three small buses followed by
  * one large bus, repeating this sequence throughout the night. The pattern only proceeds
  * when buses are successfully generated, maintaining the intended ratio of small to
  * large buses (3:1) during nighttime operations to accommodate lower passenger volumes.
- *
  * Implements the GenerationStrategy interface to provide a consistent way of
  * determining bus types based on availability in the storage facility.
  */

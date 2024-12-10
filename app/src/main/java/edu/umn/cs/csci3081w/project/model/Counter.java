@@ -4,9 +4,6 @@ package edu.umn.cs.csci3081w.project.model;
    * Returns the storage facility object that maintains the inventory of
    * available vehicles (small buses, large buses, electric trains, and diesel trains)
    * as defined in the configuration file.
-   *
-   * returns StorageFacility object containing vehicle inventory information,
-   *         or null if no storage facility was defined in the configuration
    */
 public class Counter {
 
@@ -21,7 +18,7 @@ public class Counter {
   /**
    * Initializes a new Counter instance with predefined starting values for each
    * counter type:
-   * - Routes start from 10
+   * - Routes start from 10.
    * - Stops start from 100
    * - Small buses start from 1000
    * - Large buses start from 2000
@@ -89,7 +86,6 @@ public class Counter {
 
   /**
    * Gets the current line ID and increments the counter for the next request.
-   *
    * returns an integer representing a unique line ID starting from 10000
    */
   public int getLineIdCounterAndIncrement() {

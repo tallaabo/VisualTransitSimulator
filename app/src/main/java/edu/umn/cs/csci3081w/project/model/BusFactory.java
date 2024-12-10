@@ -25,12 +25,11 @@ public class BusFactory implements VehicleFactory {
     this.counter = counter;
   }
 
-     /**
-     * Creates a small bus with predefined capacity and speed specifications.
-     * 
-     * param Line line for vehicle
-     * @return A new SmallBus instance
-     */
+  /**
+   * Creates a small bus with predefined capacity and speed specifications.
+   * param Line line for vehicle
+   * @return A new SmallBus instance
+   */
   @Override
   public Vehicle generateVehicle(Line line) {
     String typeOfVehicle = generationStrategy.getTypeOfVehicle(storageFacility);

@@ -1,11 +1,10 @@
 package edu.umn.cs.csci3081w.project.model;
 
 import com.google.gson.JsonObject;
+import java.awt.Color;
 import java.io.PrintStream;
 import java.util.ArrayList;
 import java.util.List;
-import java.awt.Color;
-import edu.umn.cs.csci3081w.project.model.TestOutputHandler;
 
 /**
  * Abstract class for a vehicle.
@@ -62,7 +61,7 @@ public abstract class Vehicle implements VehicleObserver {
     this.color = new Color(255, 255, 255, 255);
   }
 
-   /*
+  /*
     * Constructor with dependency injection
     */
   public Vehicle(TestOutputHandler testOutputHandler) {

@@ -16,6 +16,12 @@ public class Position {
     this.longitude = 0.0;
     this.latitude = 0.0;
   }
+  
+  /*
+   * Constructor for Position class.
+   * @param longitude The longitude of the location.
+   * @param latitude The latitude of the location.
+   */
   public Position(double longitude, double latitude) {
     this.longitude = longitude;
     this.latitude = latitude;

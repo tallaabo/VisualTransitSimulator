@@ -20,9 +20,8 @@ public interface VehicleFactory {
    * 1. Verifies the vehicle is of the correct type for this factory
    * 2. Updates the storage facility's available vehicle count
    * 3. Makes the vehicle available for future generation
-   *
    * @param vehicle the vehicle to be returned to the storage facility
    * throws IllegalArgumentException if the vehicle type doesn't match this factory
-   */
+    */
   public void returnVehicle(Vehicle vehicle);
 }

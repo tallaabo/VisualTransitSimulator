@@ -3,12 +3,10 @@ package edu.umn.cs.csci3081w.project.model;
 /**
  * A bus generation strategy implementation for daytime operations that determines
  * which type of bus to generate based on a cyclic pattern.
- * 
  * This strategy follows a specific pattern of generating two large buses followed by
  * one small bus, repeating this sequence throughout the day. The pattern only proceeds
  * when buses are successfully generated, maintaining the intended ratio of large to
  * small buses (2:1) during daytime operations.
- *
  * Implements the GenerationStrategy interface to provide a consistent way of
  * determining bus types based on availability in the storage facility.
  */

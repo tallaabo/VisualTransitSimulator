@@ -12,7 +12,6 @@ import org.junit.jupiter.api.Test;
 
 public class VehicleTest {
 
-  private Vehicle OutputVehicle;
   private Vehicle testVehicle;
   private Route testRouteIn;
   private Route testRouteOut;
@@ -30,7 +29,6 @@ public class VehicleTest {
     PassengerFactory.DETERMINISTIC_NAMES_COUNT = 0;
     PassengerFactory.DETERMINISTIC_DESTINATION_COUNT = 0;
     RandomPassengerGenerator.DETERMINISTIC = true;
-    //Vehicle.TESTING = true;
     testOutputStub = new TestOutputStub();
     List<Stop> stopsIn = new ArrayList<Stop>();
     Stop stop1 = new Stop(0, "test stop 1", new Position(-93.243774, 44.972392));
@@ -169,7 +167,6 @@ public class VehicleTest {
   @Test
   public void testProvideInfo() {
     TestOutputStub testOutputStub = new TestOutputStub();
-    //OutputVehicle = new Vehicle(testOutputHandler);
 
     testVehicle.update();
     testVehicle.provideInfo();

@@ -39,16 +39,15 @@ public class ConfigManager {
   private StorageFacility storageFacility;
 
   /**
- * A configuration management class responsible for reading and processing transit system
- * configuration files. This class handles the parsing of configuration data to create
- * and manage lines, routes, stops, and storage facilities for the transit system.
- *
- * The class processes configuration files that define:
- * - Transit lines (bus and train)
- * - Routes with stops and distances
- * - Storage facility information including vehicle inventory
- * - Stop locations and passenger generation probabilities
- */
+   * A configuration management class responsible for reading and processing transit system
+   * configuration files. This class handles the parsing of configuration data to create
+   * and manage lines, routes, stops, and storage facilities for the transit system.
+   * The class processes configuration files that define:
+   * - Transit lines (bus and train)
+   * - Routes with stops and distances
+   * - Storage facility information including vehicle inventory
+   * - Stop locations and passenger generation probabilities
+   */
   public ConfigManager() {
     storageFacility = null;
   }

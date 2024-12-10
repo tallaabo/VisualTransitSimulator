@@ -153,10 +153,12 @@ public class VisualTransitSimulator {
           Vehicle completedTripVehicle = activeVehicles.remove(i);
           completedTripVehicles.add(completedTripVehicle);
           if (completedTripVehicle instanceof Bus 
-                || completedTripVehicle instanceof SmallBusDecorator || completedTripVehicle instanceof LargeBusDecorator) {
+                || completedTripVehicle instanceof SmallBusDecorator 
+                      || completedTripVehicle instanceof LargeBusDecorator) {
             busFactory.returnVehicle(completedTripVehicle);
           } else if (completedTripVehicle instanceof Train 
-                || completedTripVehicle instanceof DieselTrainDecorator || completedTripVehicle instanceof ElectricTrainDecorator) {
+                || completedTripVehicle instanceof DieselTrainDecorator 
+                      || completedTripVehicle instanceof ElectricTrainDecorator) {
             trainFactory.returnVehicle(completedTripVehicle);
           }
         } else {

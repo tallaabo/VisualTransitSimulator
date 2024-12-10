@@ -6,7 +6,6 @@ import java.io.PrintStream;
  * Represents an electric train in the transit system. Electric trains are
  * environmentally friendly vehicles that produce zero direct CO2 emissions.
  * They operate on fixed routes with a standard speed and passenger capacity.
- *
  * This class extends the Train class and implements specific behavior
  * for electric-powered train operations.
  */
