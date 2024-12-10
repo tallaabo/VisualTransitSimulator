@@ -37,9 +37,6 @@ public class BusFactory implements VehicleFactory {
       generatedVehicle = new LargeBusDecorator(generatedVehicle); // decorate largeBus  
       storageFacility.decrementLargeBusesNum();
     }
-    if (typeOfVehicle == null) {
-      System.out.println("No vehicle generated for line: " + line.getId());
-    }
 
     return generatedVehicle;
   }

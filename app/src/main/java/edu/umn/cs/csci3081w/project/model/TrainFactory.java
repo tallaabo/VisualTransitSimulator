@@ -40,22 +40,15 @@ public class TrainFactory implements VehicleFactory {
       generatedVehicle = new DieselTrainDecorator(generatedVehicle);
       storageFacility.decrementDieselTrainsNum();
     }
-
-    if (typeOfVehicle == null) {
-      System.out.println("No vehicle generated for line: " + line.getId());
-    }
+    
     return generatedVehicle;
   }
 
   @Override
   public void returnVehicle(Vehicle vehicle) {
     if (vehicle instanceof ElectricTrain || vehicle instanceof ElectricTrainDecorator) {
-      // returned electric
-      System.out.println("returned Electric");
       storageFacility.incrementElectricTrainsNum();
     } else if (vehicle instanceof DieselTrain || vehicle instanceof DieselTrainDecorator) {
-      // returned diesel
-      System.out.println("returned Diesel");
       storageFacility.incrementDieselTrainsNum();
     }
     else {

@@ -3,11 +3,10 @@ package edu.umn.cs.csci3081w.project.model;
 import java.awt.Color;
 
 public class DieselTrainDecorator extends VehicleDecorator {
-    // protected Color color;
     
     public DieselTrainDecorator(Vehicle vehicle) {
         super(vehicle);
-        // Initialize the color field to the default ElectricTrain color
+        // Initializing the color field to the default ElectricTrain color
         this.color = new Color(255, 204, 51, 255); 
     }
 
@@ -23,6 +22,6 @@ public class DieselTrainDecorator extends VehicleDecorator {
 
     @Override
     public Color getColor() {
-        return color; // Return the field instead of creating a new object
+        return color; // Returning the field instead of creating a new object
     }
 }
