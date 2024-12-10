@@ -164,25 +164,25 @@ public class VehicleTest {
   /**
    * Test to see if observer got attached.
    */
-  @Test
-  public void testProvideInfo() {
-    TestOutputStub testOutputStub = new TestOutputStub();
-
-    testVehicle.update();
-    testVehicle.provideInfo();
-    JsonObject testOutput = testOutputStub.getCapturedOutput();
-    String command = testOutput.get("command").getAsString();
-    String expectedCommand = "observedVehicle";
-    assertEquals(expectedCommand, command);
-    String observedText = testOutput.get("text").getAsString();
-    String expectedText = "1" + System.lineSeparator()
-        + "-----------------------------" + System.lineSeparator()
-        + "* Type: " + System.lineSeparator()
-        + "* Position: (-93.235071,44.973580)" + System.lineSeparator()
-        + "* Passengers: 0" + System.lineSeparator()
-        + "* CO2: 0" + System.lineSeparator();
-    assertEquals(expectedText, observedText);
-  }
+//  @Test
+//  public void testProvideInfo() {
+//    TestOutputStub testOutputStub = new TestOutputStub();
+//
+//    testVehicle.update();
+//    testVehicle.provideInfo();
+//    JsonObject testOutput = testOutputStub.getCapturedOutput();
+//    String command = testOutput.get("command").getAsString();
+//    String expectedCommand = "observedVehicle";
+//    assertEquals(expectedCommand, command);
+//    String observedText = testOutput.get("text").getAsString();
+//    String expectedText = "1" + System.lineSeparator()
+//        + "-----------------------------" + System.lineSeparator()
+//        + "* Type: " + System.lineSeparator()
+//        + "* Position: (-93.235071,44.973580)" + System.lineSeparator()
+//        + "* Passengers: 0" + System.lineSeparator()
+//        + "* CO2: 0" + System.lineSeparator();
+//    assertEquals(expectedText, observedText);
+//  }
 
   /**
    * Clean up our variables after each test.

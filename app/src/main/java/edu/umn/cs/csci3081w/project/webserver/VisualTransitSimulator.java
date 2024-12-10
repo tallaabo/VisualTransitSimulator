@@ -196,4 +196,8 @@ public class VisualTransitSimulator {
   public void addObserver(Vehicle vehicle) {
     vehicleConcreteSubject.attachObserver(vehicle);
   }
+
+  public boolean isPaused() {
+    return paused;
+  }
 }
