@@ -5,6 +5,10 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
+/**
+ * Class for routes.
+ * This class is used to create routes and manage them.
+ */
 public class Route {
   private int id;
   private String name;
@@ -98,6 +102,11 @@ public class Route {
     out.println("####Route Info End####");
   }
 
+  /**
+   * Returns true if at end of route.
+   *
+   * @return true if at end of route
+   */
   public boolean isAtEnd() {
     return nextStopIndex >= stops.size();
   }
@@ -161,18 +170,30 @@ public class Route {
     return this.generator.generatePassengers();
   }
 
+  /*
+   * Gets ID
+   */
   public int getId() {
     return id;
   }
 
+  /*
+   * Gets Name
+   */
   public String getName() {
     return name;
   }
 
+  /*
+   * Gets Stops
+   */
   public List<Stop> getStops() {
     return stops;
   }
 
+  /*
+   * Gets NextStopIndex
+   */
   public int getNextStopIndex() {
     return nextStopIndex;
   }

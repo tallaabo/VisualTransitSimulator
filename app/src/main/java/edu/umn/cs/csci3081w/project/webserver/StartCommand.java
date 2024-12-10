@@ -6,6 +6,9 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * This class is responsible for starting the simulation.
+ */
 public class StartCommand extends SimulatorCommand {
 
   private VisualTransitSimulator simulator;
@@ -43,6 +46,9 @@ public class StartCommand extends SimulatorCommand {
     simulator.start(timeBetweenVehicles, numTimeSteps);
   }
 
+  /*
+   * Gets current time
+   */
   public int getCurrentSimulationTime() {
     return LocalDateTime.now().getHour();
   }

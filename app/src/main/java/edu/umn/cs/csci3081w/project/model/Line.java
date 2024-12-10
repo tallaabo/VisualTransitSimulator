@@ -3,9 +3,19 @@ package edu.umn.cs.csci3081w.project.model;
 import java.io.PrintStream;
 import java.util.Iterator;
 
+/**
+ * Class for a Line in the transit system.
+ */
 public class Line {
 
+  /*
+   * Bus_Line
+   */
   public static final String BUS_LINE = "BUS_LINE";
+
+  /*
+   * Train_Line
+   */
   public static final String TRAIN_LINE = "TRAIN_LINE";
   private int id;
   private String name;
@@ -73,22 +83,37 @@ public class Line {
     }
   }
 
+  /*
+   * Gets ID
+   */
   public int getId() {
     return id;
   }
 
+  /*
+   * Gets Name
+   */
   public String getName() {
     return name;
   }
 
+  /*
+   * Gets Type
+   */
   public String getType() {
     return type;
   }
 
+  /*
+   * Gets Outbound Route
+   */
   public Route getOutboundRoute() {
     return this.outboundRoute;
   }
 
+  /*
+   * Gets Inbound Route
+   */
   public Route getInboundRoute() {
     return this.inboundRoute;
   }
@@ -106,6 +131,9 @@ public class Line {
     return !issue.isIssueResolved();
   }
 
+  /*
+   * Create an Issue
+   */
   public void createIssue() {
     this.issue.createIssue();
   }

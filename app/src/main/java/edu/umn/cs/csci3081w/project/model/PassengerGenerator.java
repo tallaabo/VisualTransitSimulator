@@ -3,6 +3,9 @@ package edu.umn.cs.csci3081w.project.model;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Abstract class for generating passengers.
+ */
 public abstract class PassengerGenerator {
   private List<Stop> stops;
   private List<Double> probabilities;
@@ -24,12 +27,21 @@ public abstract class PassengerGenerator {
     }
   }
 
+  /*
+   * Create Passengers
+   */
   public abstract int generatePassengers();
 
+  /*
+   * Gets Stops
+   */
   public List<Stop> getStops() {
     return stops;
   }
 
+  /*
+   * Gets Probabilities
+   */
   public List<Double> getProbabilities() {
     return probabilities;
   }

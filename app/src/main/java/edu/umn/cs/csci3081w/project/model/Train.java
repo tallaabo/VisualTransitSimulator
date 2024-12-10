@@ -1,6 +1,13 @@
 package edu.umn.cs.csci3081w.project.model;
 
+/*
+ * Train class. Extends vehicle class.
+ */
 public abstract class Train extends Vehicle {
+
+  /*
+   * Train_Vehicle name
+   */
   public static final String TRAIN_VEHICLE = "TRAIN_VEHICLE";
 
   /**

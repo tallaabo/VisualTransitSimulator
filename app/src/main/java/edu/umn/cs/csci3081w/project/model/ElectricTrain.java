@@ -2,9 +2,32 @@ package edu.umn.cs.csci3081w.project.model;
 
 import java.io.PrintStream;
 
+/**
+ * Represents an electric train in the transit system. Electric trains are
+ * environmentally friendly vehicles that produce zero direct CO2 emissions.
+ * They operate on fixed routes with a standard speed and passenger capacity.
+ *
+ * This class extends the Train class and implements specific behavior
+ * for electric-powered train operations.
+ */
 public class ElectricTrain extends Train {
+
+  /**
+     * Constant string identifier used to classify this vehicle as an electric train.
+     * This identifier is used in vehicle type checking and reporting.
+     */
   public static final String ELECTRIC_TRAIN_VEHICLE = "ELECTRIC_TRAIN_VEHICLE";
+
+  /**
+   * The default speed of an electric train, measured in distance units per time unit.
+   * This constant defines the standard operational speed for all electric trains.
+   */
   public static final double SPEED = 1;
+
+  /**
+   * The maximum passenger capacity of an electric train.
+   * Represents the total number of passengers that can be transported simultaneously.
+   */
   public static final int CAPACITY = 120;
 
   /**

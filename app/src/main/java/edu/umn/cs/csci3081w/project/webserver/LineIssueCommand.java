@@ -4,10 +4,20 @@ import com.google.gson.JsonObject;
 import edu.umn.cs.csci3081w.project.model.Line;
 import java.util.List;
 
+/*
+ * LineIssueCommand class
+ * This class is responsible for injecting issues in a line.
+ * It implements the SimulatorCommand interface and overrides the execute method.
+ */
 public class LineIssueCommand extends SimulatorCommand {
 
   private VisualTransitSimulator simulator;
 
+  /**
+   * Constructor for LineIssueCommand.
+   *
+   * @param simulator the VisualTransitSimulator instance
+   */
   public LineIssueCommand(VisualTransitSimulator simulator) {
     this.simulator = simulator;
   }

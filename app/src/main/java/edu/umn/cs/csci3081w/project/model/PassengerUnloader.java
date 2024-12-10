@@ -3,6 +3,9 @@ package edu.umn.cs.csci3081w.project.model;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Unloads passengers from the bus.
+ */
 public class PassengerUnloader {
 
   /**

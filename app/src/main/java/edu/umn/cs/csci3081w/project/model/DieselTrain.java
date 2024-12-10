@@ -2,9 +2,27 @@ package edu.umn.cs.csci3081w.project.model;
 
 import java.io.PrintStream;
 
+/**
+ * Class for a diesel train.
+ */
 public class DieselTrain extends Train {
+
+  /**
+ * Constant string identifier used to classify this vehicle as a diesel train.
+ * This identifier is used in vehicle type checking and reporting.
+ */
   public static final String DIESEL_TRAIN_VEHICLE = "DIESEL_TRAIN_VEHICLE";
+
+  /**
+ * The default speed of a diesel train, measured in distance units per time unit.
+ * This constant defines the standard operational speed for all diesel trains.
+ */
   public static final double SPEED = 1;
+
+  /**
+ * The maximum passenger capacity of a diesel train.
+ * Represents the total number of passengers that can be transported simultaneously.
+ */
   public static final int CAPACITY = 120;
 
   /**

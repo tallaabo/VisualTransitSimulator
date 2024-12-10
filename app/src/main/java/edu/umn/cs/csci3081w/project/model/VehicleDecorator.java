@@ -13,11 +13,16 @@ public abstract class VehicleDecorator extends Vehicle {
         this.decoratedVehicle = vehicle;
     }
 
-    // Transparency Logic
+    /*
+     * sets transparency
+     */
     public void setTransparent() {
         this.color = new Color(color.getRed(), color.getGreen(), color.getBlue(), 155);
     }
 
+    /*
+     * resets transparency
+     */
     public void resetTransparent() {
         this.color = new Color(color.getRed(), color.getGreen(), color.getBlue(), 255);
     }

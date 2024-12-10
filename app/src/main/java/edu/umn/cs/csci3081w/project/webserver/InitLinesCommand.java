@@ -4,10 +4,18 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import edu.umn.cs.csci3081w.project.model.Line;
 
+/**
+ * Command to initialize the lines information for the simulation.
+ */
 public class InitLinesCommand extends SimulatorCommand {
 
   private VisualTransitSimulator simulator;
 
+  /**
+   * Constructor for the InitLinesCommand class.
+   *
+   * @param simulator the VisualTransitSimulator instance
+   */
   public InitLinesCommand(VisualTransitSimulator simulator) {
     this.simulator = simulator;
   }

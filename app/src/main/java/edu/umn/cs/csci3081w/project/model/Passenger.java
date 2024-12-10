@@ -2,6 +2,9 @@ package edu.umn.cs.csci3081w.project.model;
 
 import java.io.PrintStream;
 
+/**
+ * Class for passengers.
+ */
 public class Passenger {
 
   private String name;
@@ -33,14 +36,23 @@ public class Passenger {
     }
   }
 
+  /*
+   * Sets Vehicle passenger
+   */
   public void setOnVehicle() {
     timeOnVehicle = 1;
   }
 
+  /*
+   * Checks if passenger is on vehicle
+   */
   public boolean isOnVehicle() {
     return timeOnVehicle > 0;
   }
 
+  /*
+   * Gets Destination
+   */
   public int getDestination() {
     return destinationStopId;
   }
@@ -59,10 +71,16 @@ public class Passenger {
     out.println("####Passenger Info End####");
   }
 
+  /*
+   * Gets the number of passengers at a stop
+   */
   public int getWaitAtStop() {
     return waitAtStop;
   }
 
+  /*
+   * Gets the time to stay on vehicle
+   */
   public int getTimeOnVehicle() {
     return timeOnVehicle;
   }

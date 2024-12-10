@@ -14,10 +14,18 @@ import edu.umn.cs.csci3081w.project.model.ElectricTrain;
 
 import java.util.List;
 
+/**
+ * Command to get vehicles information from the simulation.
+ */
 public class GetVehiclesCommand extends SimulatorCommand {
 
   private VisualTransitSimulator simulator;
 
+  /**
+   * Constructor.
+   *
+   * @param simulator current simulator
+   */
   public GetVehiclesCommand(VisualTransitSimulator simulator) {
     this.simulator = simulator;
   }

@@ -5,6 +5,9 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
+/**
+ * Class to represent a stop.
+ */
 public class Stop {
   private int id;
   private String name;
@@ -89,19 +92,33 @@ public class Stop {
     out.println("####Stop Info End####");
   }
 
+  /**
+   * Returns stop id.
+   *
+   * @return stop id
+   */
   public int getId() {
     return id;
   }
 
 
+  /*
+   * Gets Name
+   */
   public String getName() {
     return name;
   }
 
+  /*
+   * Gets Position
+   */
   public Position getPosition() {
     return position;
   }
 
+  /*
+   * Gets Passengers
+   */
   public List<Passenger> getPassengers() {
     return passengers;
   }

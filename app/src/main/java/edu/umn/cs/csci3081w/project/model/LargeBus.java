@@ -2,9 +2,24 @@ package edu.umn.cs.csci3081w.project.model;
 
 import java.io.PrintStream;
 
+/**
+ * Class for a large bus.
+ */
 public class LargeBus extends Bus {
+
+  /*
+   * large_bus_vehicle name
+   */
   public static final String LARGE_BUS_VEHICLE = "LARGE_BUS_VEHICLE";
+
+  /*
+   * Speed
+   */
   public static final double SPEED = 0.5;
+
+  /*
+   * Capacity
+   */
   public static final int CAPACITY = 80;
 
   /**

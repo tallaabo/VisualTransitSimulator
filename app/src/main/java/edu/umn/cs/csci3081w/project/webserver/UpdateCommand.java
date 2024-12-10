@@ -2,10 +2,18 @@ package edu.umn.cs.csci3081w.project.webserver;
 
 import com.google.gson.JsonObject;
 
+/*
+ * UpdateCommand class: updates the state of the simulation
+ */
 public class UpdateCommand extends SimulatorCommand {
 
   private VisualTransitSimulator simulator;
 
+  /**
+   * Constructor for UpdateCommand class.
+   *
+   * @param simulator current simulation
+   */
   public UpdateCommand(VisualTransitSimulator simulator) {
     this.simulator = simulator;
   }

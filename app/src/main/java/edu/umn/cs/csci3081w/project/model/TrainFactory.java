@@ -1,5 +1,13 @@
 package edu.umn.cs.csci3081w.project.model;
 
+/*
+ * TrainFactory.java
+ *
+ * This class is responsible for creating and managing train vehicles.
+ * It implements the VehicleFactory interface and provides methods for
+ * generating new train vehicles, returning vehicles to the storage facility,
+ * and initializing the generation strategy based on the time of day.
+ */
 public class TrainFactory implements VehicleFactory {
   private GenerationStrategy generationStrategy;
   private Counter counter;

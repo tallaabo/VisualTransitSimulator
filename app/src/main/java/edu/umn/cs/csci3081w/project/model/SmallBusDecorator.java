@@ -2,8 +2,17 @@ package edu.umn.cs.csci3081w.project.model;
 
 import java.awt.Color;
 
+/**
+ * Decorator class for small bus.
+ * This class extends the VehicleDecorator class and provides additional functionality
+ * for handling the color of a small bus.
+ */
 public class SmallBusDecorator extends VehicleDecorator {
 
+    /*
+     * Constructor for the SmallBusDecorator class.
+     * @param vehicle The Vehicle object to be decorated
+     */
     public SmallBusDecorator(Vehicle vehicle) {
         super(vehicle);
         // Initializing the color field to the default ElectricTrain color

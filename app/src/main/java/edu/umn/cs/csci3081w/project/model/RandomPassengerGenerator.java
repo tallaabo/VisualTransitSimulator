@@ -3,13 +3,27 @@ package edu.umn.cs.csci3081w.project.model;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * Class to generate passengers randomly.
+ */
 public class RandomPassengerGenerator extends PassengerGenerator {
 
-  //variables to make testing deterministic
+  /*
+   * variables to make testing deterministic
+   */
   public static boolean DETERMINISTIC = false;
-  //deterministic probability value for testing
+  
+  /*
+   * deterministic probability value for testing
+   */
   public static final double DETERMINISTIC_VALUE = 0.1;
 
+  /**
+   * Default constructor.
+   *
+   * @param stops list of stops
+   * @param probabilities list of probabilities
+   */
   public RandomPassengerGenerator(List<Stop> stops, List<Double> probabilities) {
     super(stops, probabilities);
   }

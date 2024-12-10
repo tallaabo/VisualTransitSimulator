@@ -16,6 +16,10 @@ import java.util.Scanner;
 import java.util.Set;
 import org.apache.commons.io.FileUtils;
 
+/**
+ * This class is responsible for reading the configuration file and creating
+ * the lines, routes, and stops.
+ */
 public class ConfigManager {
   private static final String LINE_START = "LINE_START";
   private static final String LINE_END = "LINE_END";
@@ -34,6 +38,17 @@ public class ConfigManager {
   private List<Route> routes = new ArrayList<Route>();
   private StorageFacility storageFacility;
 
+  /**
+ * A configuration management class responsible for reading and processing transit system
+ * configuration files. This class handles the parsing of configuration data to create
+ * and manage lines, routes, stops, and storage facilities for the transit system.
+ *
+ * The class processes configuration files that define:
+ * - Transit lines (bus and train)
+ * - Routes with stops and distances
+ * - Storage facility information including vehicle inventory
+ * - Stop locations and passenger generation probabilities
+ */
   public ConfigManager() {
     storageFacility = null;
   }
@@ -136,10 +151,25 @@ public class ConfigManager {
     }
   }
 
+  /**
+     * Returns the list of all transit lines created from the configuration file.
+     * Each line contains information about its routes, type (bus or train),
+     * and other operational details.
+     *
+     * @return List of Line objects representing all configured transit lines
+     */
   public List<Line> getLines() {
     return lines;
   }
 
+  /**
+     * Returns the storage facility object that maintains the inventory of
+     * available vehicles (small buses, large buses, electric trains, and diesel trains)
+     * as defined in the configuration file.
+     *
+     * @return StorageFacility object containing vehicle inventory information,
+     *         or null if no storage facility was defined in the configuration
+     */
   public StorageFacility getStorageFacility() {
     return storageFacility;
   }

@@ -2,8 +2,17 @@ package edu.umn.cs.csci3081w.project.model;
 
 import java.awt.Color;
 
+/**
+ * Class to decorate a bus as a large bus.
+ * This class extends the VehicleDecorator class and overrides the getColor() method
+ * to return a specific color for a large bus.
+ */
 public class LargeBusDecorator extends VehicleDecorator {
 
+    /*
+     * Constructor for the LargeBusDecorator class.
+     * @param vehicle The Vehicle object to be decorated
+     */
     public LargeBusDecorator(Vehicle vehicle) {
         super(vehicle);
         // Initializing the color field to the default ElectricTrain color

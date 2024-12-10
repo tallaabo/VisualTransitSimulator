@@ -2,9 +2,24 @@ package edu.umn.cs.csci3081w.project.model;
 
 import java.io.PrintStream;
 
+/**
+ * Class for a small bus.
+ */
 public class SmallBus extends Bus {
+
+  /*
+   * Small_Bus_Vehicle
+   */
   public static final String SMALL_BUS_VEHICLE = "SMALL_BUS_VEHICLE";
+
+  /*
+   * Speed
+   */
   public static final double SPEED = 0.5;
+
+  /*
+   * Capacity
+   */
   public static final int CAPACITY = 20;
 
   /**

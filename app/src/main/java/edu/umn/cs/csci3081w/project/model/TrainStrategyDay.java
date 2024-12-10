@@ -1,8 +1,14 @@
 package edu.umn.cs.csci3081w.project.model;
 
+/*
+ * TrainStrategyDay class
+ */
 public class TrainStrategyDay implements GenerationStrategy {
   private int counter;
 
+  /**
+   * Constructor for TrainStrategyDay class.
+   */
   public TrainStrategyDay() {
     this.counter = 0;
   }
@@ -28,6 +34,9 @@ public class TrainStrategyDay implements GenerationStrategy {
     return typeOfVehicle;
   }
 
+  /*
+   * Gets Counter
+   */
   public int getCounter() {
     return counter;
   }

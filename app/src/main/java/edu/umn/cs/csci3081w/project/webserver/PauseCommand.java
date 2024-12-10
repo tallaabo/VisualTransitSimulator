@@ -2,9 +2,15 @@ package edu.umn.cs.csci3081w.project.webserver;
 
 import com.google.gson.JsonObject;
 
+/*
+ * PauseCommand Class
+ */
 public class PauseCommand extends SimulatorCommand {
   private VisualTransitSimulator visSim;
 
+  /*
+   * Constructor
+   */
   public PauseCommand(VisualTransitSimulator visSim) {
     this.visSim = visSim;
   }

@@ -7,6 +7,11 @@ import java.util.List;
 import java.awt.Color;
 import edu.umn.cs.csci3081w.project.model.TestOutputHandler;
 
+/**
+ * Abstract class for a vehicle.
+ * This class implements the VehicleObserver interface and provides common functionality
+ * for different types of vehicles.
+ */
 public abstract class Vehicle implements VehicleObserver {
   private int id;
   private int capacity;
@@ -21,6 +26,10 @@ public abstract class Vehicle implements VehicleObserver {
   private Stop nextStop;
   private List<Integer> carbonEmissionHistory;
   private VehicleConcreteSubject vehicleConcreteSubject;
+
+  /*
+   * Color
+   */
   protected Color color;
   private TestOutputHandler testOutputHandler;
 
@@ -53,59 +62,117 @@ public abstract class Vehicle implements VehicleObserver {
     this.color = new Color(255, 255, 255, 255);
   }
 
-   // Constructor with dependency injection
+   /*
+    * Constructor with dependency injection
+    */
   public Vehicle(TestOutputHandler testOutputHandler) {
     this.testOutputHandler = testOutputHandler;
   }
 
+  /**
+   * Reports the current status and statistics of the diesel train to the specified output stream.
+   * The report includes information such as:
+   * - Vehicle ID
+   * - Vehicle type (DIESEL_TRAIN_VEHICLE)
+   * - Current passenger count
+   * - Current CO2 emission level
+   * - Other relevant operational statistics
+   *
+   * @param out the PrintStream where the report will be written
+   */
   public abstract void report(PrintStream out);
 
+  /**
+   * Calculates and returns the current CO2 emission level of the diesel train.
+   * The emission level is determined by:
+   * - Base emission rate for diesel trains
+   * - Current passenger load (more passengers = higher emissions)
+   * - Whether the train is in motion
+   *
+   * @return an integer representing the current CO2 emission level in arbitrary units
+   */
   public abstract int getCurrentCO2Emission();
 
+  /*
+   * Gets ID
+   */
   public int getId() {
     return id;
   }
 
+  /*
+   * Gets Capacity
+   */
   public int getCapacity() {
     return capacity;
   }
 
+  /*
+   * Gets Speed
+   */
   public double getSpeed() {
     return speed;
   }
 
+  /*
+   * Gets loader
+   */
   public PassengerLoader getPassengerLoader() {
     return loader;
   }
 
+  /*
+   * Gets unloader
+   */
   public PassengerUnloader getPassengerUnloader() {
     return unloader;
   }
 
+  /*
+   * Gets Passengers 
+   */
   public List<Passenger> getPassengers() {
     return passengers;
   }
 
+  /*
+   * Gets Name
+   */
   public String getName() {
     return name;
   }
 
+  /*
+   * Sets Name
+   */
   public void setName(String name) {
     this.name = name;
   }
 
+  /*
+   * Gets Position
+   */
   public Position getPosition() {
     return position;
   }
 
+  /*
+   * Sets Positions 
+   */
   public void setPosition(Position position) {
     this.position = position;
   }
 
+  /*
+   * Checks if Trip is Complete
+   */
   public boolean isTripComplete() {
     return line.getOutboundRoute().isAtEnd() && line.getInboundRoute().isAtEnd();
   }
 
+  /*
+   * Loads new Passengers 
+   */
   public int loadPassenger(Passenger newPassenger) {
     return getPassengerLoader().loadPassenger(newPassenger, getCapacity(), getPassengers());
   }
@@ -234,14 +301,23 @@ public abstract class Vehicle implements VehicleObserver {
     return line.getInboundRoute();
   }
 
+  /*
+   * Gets Next Stop
+   */
   public Stop getNextStop() {
     return nextStop;
   }
 
+  /*
+   * Gets Line
+   */
   public Line getLine() {
     return line;
   }
 
+  /*
+   * Gets Remaining Distance
+   */
   public double getDistanceRemaining() {
     return distanceRemaining;
   }
@@ -316,7 +392,10 @@ public abstract class Vehicle implements VehicleObserver {
     this.vehicleConcreteSubject = vehicleConcreteSubject;
   }
 
-  public Color getColor() {
+  /*
+   * gets the color of the vehicle
+   */
+  public Color getColor() { //Gets Color
     return color;
   }
 }

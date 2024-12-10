@@ -4,6 +4,9 @@ import com.google.gson.JsonObject;
 import edu.umn.cs.csci3081w.project.model.Vehicle;
 import java.util.List;
 
+/**
+ * Command to register vehicle in observer.
+ */
 public class RegisterVehicleCommand extends SimulatorCommand {
 
   private VisualTransitSimulator simulator;

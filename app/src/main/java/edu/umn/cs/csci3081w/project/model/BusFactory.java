@@ -1,5 +1,8 @@
 package edu.umn.cs.csci3081w.project.model;
 
+/**
+ * A factory class responsible for creating different types of buses.
+ */
 public class BusFactory implements VehicleFactory {
   private GenerationStrategy generationStrategy;
   private Counter counter;
@@ -22,6 +25,12 @@ public class BusFactory implements VehicleFactory {
     this.counter = counter;
   }
 
+     /**
+     * Creates a small bus with predefined capacity and speed specifications.
+     * 
+     * param Line line for vehicle
+     * @return A new SmallBus instance
+     */
   @Override
   public Vehicle generateVehicle(Line line) {
     String typeOfVehicle = generationStrategy.getTypeOfVehicle(storageFacility);
@@ -29,23 +38,27 @@ public class BusFactory implements VehicleFactory {
     if (typeOfVehicle != null && typeOfVehicle.equals(SmallBus.SMALL_BUS_VEHICLE)) {
       generatedVehicle = new SmallBus(counter.getSmallBusIdCounterAndIncrement(),
           line, SmallBus.CAPACITY, SmallBus.SPEED);
-      generatedVehicle = new SmallBusDecorator(generatedVehicle); // decorate smallBus
       storageFacility.decrementSmallBusesNum();
+
     } else if (typeOfVehicle != null && typeOfVehicle.equals(LargeBus.LARGE_BUS_VEHICLE)) {
       generatedVehicle = new LargeBus(counter.getLargeBusIdCounterAndIncrement(), line,
           LargeBus.CAPACITY, LargeBus.SPEED);
-      generatedVehicle = new LargeBusDecorator(generatedVehicle); // decorate largeBus  
       storageFacility.decrementLargeBusesNum();
     }
-
     return generatedVehicle;
   }
 
+  /**
+ * Returns a vehicle to the storage facility by incrementing the appropriate
+ * counter based on the vehicle type (SmallBus or LargeBus).
+ *
+ * @param vehicle the vehicle to be returned to the storage facility
+ */
   @Override
   public void returnVehicle(Vehicle vehicle) {
-    if (vehicle instanceof SmallBus || vehicle instanceof SmallBusDecorator) {
+    if (vehicle instanceof SmallBus) {
       storageFacility.incrementSmallBusesNum();
-    } else if (vehicle instanceof LargeBus || vehicle instanceof LargeBusDecorator) {
+    } else if (vehicle instanceof LargeBus) {
       storageFacility.incrementLargeBusesNum();
     }
   }
